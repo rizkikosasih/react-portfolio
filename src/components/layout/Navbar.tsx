@@ -19,9 +19,6 @@ const Navbar = () => {
     { name: 'About', href: '#about' },
     { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skillset' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Education', href: '#education' },
-    { name: 'Contact', href: '#contact' },
   ]
 
   return (
@@ -35,7 +32,7 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto flex items-center justify-between px-6">
-        <div className="text-xl font-bold tracking-tighter">Rizki</div>
+        <div className="text-xl font-bold tracking-tighter">Portfolio</div>
 
         <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
@@ -57,7 +54,11 @@ const Navbar = () => {
             className="text-foreground hover:text-primary hover:bg-accent/50 rounded-md p-2 transition-colors focus:outline-none"
             aria-label="Toggle Menu"
           >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </button>
         </div>
       </div>
@@ -70,7 +71,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="bg-background/95 border-b border-border/40 md:hidden backdrop-blur-md"
+            className="bg-background/95 border-border/40 border-b backdrop-blur-md md:hidden"
           >
             <nav className="flex flex-col gap-2 px-6 py-4">
               {navLinks.map((link) => (
@@ -78,7 +79,7 @@ const Navbar = () => {
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-muted-foreground hover:text-primary text-sm font-medium transition-colors py-2 border-b border-border/10 last:border-0"
+                  className="text-muted-foreground hover:text-primary border-border/10 border-b py-2 text-sm font-medium transition-colors last:border-0"
                 >
                   {link.name}
                 </a>

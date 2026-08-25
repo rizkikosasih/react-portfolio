@@ -1,9 +1,8 @@
 import { useSanity } from '@/hooks/useSanity'
-import { heroQuery, getFileUrl, urlFor } from '@/lib/sanity'
+import { heroQuery } from '@/lib/sanity'
 
 import type { HeroData } from './hero.types'
 import HeroContent from './HeroContent'
-import HeroImage from './HeroImage'
 import HeroSkeleton from './HeroSkeleton'
 
 const Hero = () => {
@@ -23,26 +22,11 @@ const Hero = () => {
           <div className="w-full lg:w-1/2">
             <HeroContent
               name={data.name || 'Developer'}
-              bio={data.bio || 'Membangun sistem skalabel.'}
-              resumeUrl={
-                data.resume?.asset?._ref
-                  ? getFileUrl(data.resume.asset._ref)
-                  : undefined
+              bio={
+                data.bio ||
+                'Membangun sistem web modern dan arsitektur backend skalabel.'
               }
             />
-          </div>
-
-          <div className="flex w-full justify-center lg:w-1/2 lg:justify-center">
-            {data?.mainImage && (
-              <HeroImage
-                src={urlFor(data.mainImage)
-                  .width(800)
-                  .height(800)
-                  .format('webp')
-                  .url()}
-                alt={data.name || 'Profile Image'}
-              />
-            )}
           </div>
         </div>
       </div>
