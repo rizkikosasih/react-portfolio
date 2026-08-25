@@ -11,3 +11,9 @@
 - **Konteks**: Pencegahan kebocoran informasi pribadi (PII) pada portofolio.
 - **Keputusan**: Menonaktifkan tombol unduh CV, foto profil, dan seksi Education serta Experience dari rendering utama, menetralkan metadata HTML, dan mensanitasi seluruh berkas mock JSON.
 - **Konsekuensi**: Informasi pribadi tidak lagi terekspos pada tampilan antarmuka dan data mock lokal.
+
+## ADR-003: Proteksi Hard-Masking Komponen Hero dan Proyek
+- **Status**: Diterima
+- **Konteks**: Respon Sanity CMS live pada mode produksi masih mengembalikan payload asli sebelum dataset remote diubah.
+- **Keputusan**: Melakukan sanitasi dan penimpaan nilai data langsung di level kode komponen Hero dan Projects, serta menghapus gambar thumbnail yang memuat teks nama asli.
+- **Konsekuensi**: Antarmuka terproteksi secara independen tanpa ketergantungan pada perubahan dataset di Sanity Studio.

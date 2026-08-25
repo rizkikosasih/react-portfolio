@@ -16,7 +16,20 @@ const Projects = () => {
   const containerRef = useRef<HTMLDivElement>(null)
   const { data, loading } = useSanity<ProjectData[]>(projectQuery)
 
-  const totalItems = data?.length || 0
+  const projects: ProjectData[] = (data || [])
+    .filter((p) => !p.title?.toLowerCase().includes('whatsapp'))
+    .map((p) => ({
+      ...p,
+      github: undefined,
+      demo: p.title?.toLowerCase().includes('cine')
+        ? 'https://cinematic-gallery.vercel.app/'
+        : undefined,
+      image: p.title?.toLowerCase().includes('portofolio')
+        ? undefined
+        : p.image,
+    }))
+
+  const totalItems = projects.length
 
   // Refs for drag-to-scroll functionality
   const isDown = useRef(false)
@@ -45,7 +58,6 @@ const Projects = () => {
       setActiveIndex(index)
     }
   }, [totalItems])
-
 
   // Mouse drag scroll event handlers
   const handleMouseDown = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
@@ -98,12 +110,15 @@ const Projects = () => {
   }, [])
 
   // Block clicks on anchors/buttons inside cards during drag
-  const handleClickCapture = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (isDragging.current) {
-      e.preventDefault()
-      e.stopPropagation()
-    }
-  }, [])
+  const handleClickCapture = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (isDragging.current) {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+    },
+    [],
+  )
 
   useEffect(() => {
     const container = containerRef.current
@@ -153,9 +168,9 @@ const Projects = () => {
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseLeave}
         onClickCapture={handleClickCapture}
-        className="scrollbar-hide relative flex w-full touch-pan-x touch-pan-y snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-smooth py-10 select-none cursor-grab active:cursor-grabbing"
+        className="scrollbar-hide relative flex w-full cursor-grab touch-pan-x touch-pan-y snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-smooth py-10 select-none active:cursor-grabbing"
       >
-        {data?.map((project) => (
+        {projects.map((project) => (
           <div
             key={project.title}
             className="w-[75vw] shrink-0 snap-center sm:w-[48vw] md:w-[40vw] lg:w-[31%] xl:w-[30%]"

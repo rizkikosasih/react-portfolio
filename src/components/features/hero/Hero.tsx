@@ -21,11 +21,8 @@ const Hero = () => {
         <div className="flex flex-col-reverse items-center justify-between gap-12 lg:flex-row lg:items-center">
           <div className="w-full lg:w-1/2">
             <HeroContent
-              name={data.name || 'Developer'}
-              bio={
-                data.bio ||
-                'Membangun sistem web modern dan arsitektur backend skalabel.'
-              }
+              name="Software Engineer"
+              bio="Software Engineer dengan fokus pada perancangan sistem web modern, arsitektur backend, dan manajemen database berskala tinggi."
             />
           </div>
         </div>

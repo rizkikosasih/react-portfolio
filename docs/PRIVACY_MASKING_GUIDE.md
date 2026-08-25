@@ -13,9 +13,12 @@ Dokumen ini memuat daftar komponen dan data yang disembunyikan untuk keperluan p
 2. **Navigasi Header**:
    - Berkas: `src/components/layout/Navbar.tsx`
    - Kondisi saat ini: Entri `Contact`, `Education`, dan `Experience` dihapus dari array `navLinks`. Brand nama diubah dari `Rizki` menjadi `Portfolio`.
-3. **Tombol Unduh CV & Foto Profil**:
+3. **Tombol Unduh CV, Foto Profil, dan Nama Hero**:
    - Berkas: `src/components/features/hero/Hero.tsx`
-   - Kondisi saat ini: Parameter `resumeUrl` tidak diteruskan ke `HeroContent` (tombol Download CV disembunyikan) dan rendering `HeroImage` dinonaktifkan.
+   - Kondisi saat ini: Parameter `name` dan `bio` di-hardcode ke nilai anonim, `resumeUrl` ditiadakan, dan rendering `HeroImage` dinonaktifkan.
+4. **Sanitasi Proyek dan Thumbnail**:
+   - Berkas: `src/components/features/projects/Projects.tsx`
+   - Kondisi saat ini: Proyek WhatsApp CRM difilter keluar, link GitHub personal ditiadakan, dan gambar thumbnail bertuliskan nama asli digantikan dengan placeholder.
 
 ### B. Metadata Dokumen Global
 - Berkas: `index.html`
