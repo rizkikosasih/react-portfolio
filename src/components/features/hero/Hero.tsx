@@ -1,17 +1,6 @@
-import { useSanity } from '@/hooks/useSanity'
-import { heroQuery } from '@/lib/sanity'
-
-import type { HeroData } from './hero.types'
 import HeroContent from './HeroContent'
-import HeroSkeleton from './HeroSkeleton'
 
 const Hero = () => {
-  const { data, loading } = useSanity<HeroData>(heroQuery)
-
-  if (loading) return <HeroSkeleton />
-
-  if (!data) return null
-
   return (
     <div className="relative flex min-h-[90vh] w-full items-center justify-center overflow-hidden px-4 sm:px-8">
       <div className="bg-primary/10 absolute top-1/4 left-1/4 -z-10 h-72 w-72 rounded-full blur-[100px]" />

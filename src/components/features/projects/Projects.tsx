@@ -16,18 +16,15 @@ const Projects = () => {
   const containerRef = useRef<HTMLDivElement>(null)
   const { data, loading } = useSanity<ProjectData[]>(projectQuery)
 
-  const projects: ProjectData[] = (data || [])
-    .filter((p) => !p.title?.toLowerCase().includes('whatsapp'))
-    .map((p) => ({
+  const projects: ProjectData[] = (data || []).map((p) => {
+    const isPortfolio = p.title?.toLowerCase().includes('portofolio')
+    return {
       ...p,
-      github: undefined,
-      demo: p.title?.toLowerCase().includes('cine')
-        ? 'https://cinematic-gallery.vercel.app/'
-        : undefined,
-      image: p.title?.toLowerCase().includes('portofolio')
-        ? undefined
-        : p.image,
-    }))
+      github: isPortfolio ? undefined : p.github,
+      demo: isPortfolio ? undefined : p.demo,
+      image: isPortfolio ? undefined : p.image,
+    }
+  })
 
   const totalItems = projects.length
 
