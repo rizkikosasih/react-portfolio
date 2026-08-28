@@ -11,7 +11,7 @@ Aplikasi ini menggunakan 2 mode pengambilan data yang terpisah secara lingkungan
 | Lingkungan | Mekanisme Data | Keterangan Teknis |
 | :--- | :--- | :--- |
 | **Development (`npm run dev`)** | **Local Mock (`src/mocks/`)** | Variabel `USE_MOCK = import.meta.env.DEV` bernilai `true`. Data dibaca dari berkas JSON lokal. Skrip `npm run generate:mock` digunakan untuk sinkronisasi dataset Sanity ke berkas mock. |
-| **Production (`npm run build` / Live)** | **Sanity Cloud API (1x Fetch + Cache)** | `USE_MOCK` bernilai `false`. Data diambil via `@sanity/client` langsung ke cloud Sanity CMS sebanyak 1 kali per *query key*, kemudian disimpan pada *in-memory cache* (`Map`) peramban selama sesi aktif. |
+| **Production (`npm run build` / Live)** | **Sanity Cloud API (1x Fetch + Cache)** | `USE_MOCK` bernilai `false`. Data diambil via `@sanity/client` langsung ke cloud Sanity CMS sebanyak 1 kali per *query key*, kemudian disimpan pada *in-memory cache* (`Map`) peramban selama sesi aktif. Kunci cache dapat di-invalidasi kapan saja melalui variabel `VITE_CACHE_VERSION`. |
 
 ---
 
@@ -27,7 +27,7 @@ Aplikasi ini menggunakan 2 mode pengambilan data yang terpisah secara lingkungan
 
 ### B. Seksi Proyek (`src/components/features/projects/Projects.tsx`)
 - **Status Masking**:
-  - Kartu **Portofolio Website**: Tautan `github`, tautan `demo`, dan properti `image` diatur menjadi `undefined`. Komponen `ProjectActions` otomatis tidak merender tombol aksi, dan `ProjectImage` otomatis menampilkan visual placeholder bawaan.
+  - Kartu **Portofolio Website**: Tautan `github` dan `demo` diatur menjadi `undefined` (tombol aksi ditiadakan). Properti `image` diarahkan langsung ke visual banner anonim `/og-image.png` (tidak menggunakan placeholder kosong).
   - Kartu **Lainnya (Task Management, CineGallery, CRM Web Whatsapp)**: Tetap mengonsumsi data asli langsung dari respon Sanity API (`p.github`, `p.demo`, `p.image`).
 
 ### C. Seksi Layout Utama (`src/components/layout/HomeLayout.tsx`)
@@ -40,10 +40,11 @@ Aplikasi ini menggunakan 2 mode pengambilan data yang terpisah secara lingkungan
   - Teks brand diubah dari nama personal menjadi `Portfolio`.
   - Array `navLinks` dibatasi hanya untuk menu `About`, `Projects`, dan `Skills`. Menu `Contact`, `Education`, dan `Experience` dilepas.
 
-### E. Metadata Statis (`index.html`)
+### E. Metadata Statis & Banner Pratinjau Sosial (`index.html` & `public/og-image.png`)
 - **Status Masking**:
-  - Tag `<title>` dan `<meta property="og:title">` diubah menjadi `Software Engineer | Portfolio`.
-  - Tag `<meta property="og:image">` yang memuat grafis nama personal dilepas.
+  - Tag `<title>` dan `<meta property="og:title">` bernilai `Software Engineer | Portfolio`.
+  - Berkas `public/og-image.png` (resolusi 1200x630) dibuat dengan tema visual gelap *obsidian*, kartu *glassmorphism*, teks `Software Engineer`, dan badge teknologi tanpa identitas personal.
+  - Tag `<meta property="og:image" content="/og-image.png" />` dan tag Twitter Card ditautkan ke banner anonim tersebut.
 
 ---
 

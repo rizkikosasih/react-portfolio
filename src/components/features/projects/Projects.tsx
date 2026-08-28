@@ -22,7 +22,7 @@ const Projects = () => {
       ...p,
       github: isPortfolio ? undefined : p.github,
       demo: isPortfolio ? undefined : p.demo,
-      image: isPortfolio ? undefined : p.image,
+      image: isPortfolio ? '/og-image.png' : p.image,
     }
   })
 

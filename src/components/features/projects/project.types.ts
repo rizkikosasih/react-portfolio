@@ -1,7 +1,9 @@
 import type { Project } from '@/types/sanity.types'
 import type { Variants } from 'framer-motion'
 
-export type ProjectData = Project
+export type ProjectData = Omit<Project, 'image'> & {
+  image?: Project['image'] | string
+}
 
 export type ProjectCardProps = {
   project: ProjectData
