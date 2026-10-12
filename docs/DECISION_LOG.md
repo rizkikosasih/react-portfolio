@@ -17,3 +17,9 @@
 - **Konteks**: Respon Sanity CMS live pada mode produksi masih mengembalikan payload asli sebelum dataset remote diubah.
 - **Keputusan**: Melakukan sanitasi dan penimpaan nilai data langsung di level kode komponen Hero dan Projects, serta menghapus gambar thumbnail yang memuat teks nama asli.
 - **Konsekuensi**: Antarmuka terproteksi secara independen tanpa ketergantungan pada perubahan dataset di Sanity Studio.
+
+## ADR-004: Pemulihan Identitas Publik (Unmasking) dan Rekonsiliasi Dokumen Spesifikasi
+- **Status**: Diterima
+- **Konteks**: Kesiapan portofolio untuk dipublikasikan secara penuh dengan identitas profesional asli.
+- **Keputusan**: Memulihkan query Sanity, tombol unduh CV, dan foto profil pada Hero; mengembalikan konsumsi data asli pada Projects; mengaktifkan kembali seksi Experience, Education, dan Contact pada HomeLayout; memulihkan navigasi Navbar dan metadata SEO; memperbarui banner og-image; serta mengonsolidasikan blueprint ke dalam PRD.md.
+- **Konsekuensi**: Seluruh identitas profesional Rizki Kosasih kembali tampil utuh di lingkungan development maupun produksi.

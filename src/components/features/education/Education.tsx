@@ -8,7 +8,8 @@ import EducationCard from './EducationCard'
 import EducationSkeleton from './EducationSkeleton'
 
 const Education = () => {
-  const { data: education, loading } = useSanity<EducationData[]>(educationQuery)
+  const { data: education, loading } =
+    useSanity<EducationData[]>(educationQuery)
 
   const containerVariants: Variants = {
     hidden: { opacity: 0 },

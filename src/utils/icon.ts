@@ -1,4 +1,4 @@
-import { toPascalCase } from "./string"
+import { toPascalCase } from './string'
 import * as Icons from 'lucide-react'
 import { type LucideProps } from 'lucide-react'
 
