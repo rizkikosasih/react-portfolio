@@ -10,9 +10,7 @@ const ProjectImage = ({ image, title, github, demo }: ProjectImageProps) => {
   const imageUrl =
     typeof image === 'string' ? image : urlFor(image).width(1000).url()
   const blurUrl =
-    typeof image === 'string'
-      ? image
-      : urlFor(image).width(200).blur(80).url()
+    typeof image === 'string' ? image : urlFor(image).width(200).blur(80).url()
 
   return (
     <div className="bg-muted group can-hover:pb-[50%] relative isolate h-0 w-full cursor-pointer overflow-hidden pb-[65%] sm:pb-[55%] md:pb-[50%]">

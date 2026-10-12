@@ -1,1 +1,1 @@
-export {default} from './Skillset'
+export { default } from './Skillset'

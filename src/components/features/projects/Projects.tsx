@@ -16,15 +16,7 @@ const Projects = () => {
   const containerRef = useRef<HTMLDivElement>(null)
   const { data, loading } = useSanity<ProjectData[]>(projectQuery)
 
-  const projects: ProjectData[] = (data || []).map((p) => {
-    const isPortfolio = p.title?.toLowerCase().includes('portofolio')
-    return {
-      ...p,
-      github: isPortfolio ? undefined : p.github,
-      demo: isPortfolio ? undefined : p.demo,
-      image: isPortfolio ? '/og-image.png' : p.image,
-    }
-  })
+  const projects: ProjectData[] = data || []
 
   const totalItems = projects.length
 

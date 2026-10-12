@@ -1,4 +1,4 @@
-import type { HeroBlobProps } from "./hero.types"
+import type { HeroBlobProps } from './hero.types'
 
 const HeroProfileBlob = ({ className }: HeroBlobProps) => {
   return (

@@ -19,6 +19,9 @@ const Navbar = () => {
     { name: 'About', href: '#about' },
     { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skillset' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Education', href: '#education' },
+    { name: 'Contact', href: '#contact' },
   ]
 
   return (
@@ -32,7 +35,7 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto flex items-center justify-between px-6">
-        <div className="text-xl font-bold tracking-tighter">Portfolio</div>
+        <div className="text-xl font-bold tracking-tighter">Rizki</div>
 
         <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (

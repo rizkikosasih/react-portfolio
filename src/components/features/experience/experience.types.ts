@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react'
 
 import type { Experience } from '@/types/sanity.types'
 
-export type ExperienceData = Experience;
+export type ExperienceData = Experience
 
 export type ExperienceItemProps = {
   data: ExperienceData
