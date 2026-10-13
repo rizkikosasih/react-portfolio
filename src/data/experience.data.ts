@@ -15,7 +15,7 @@ export const experienceData: ExperienceData[] = [
     role: 'Backend / Full-Stack Developer',
     date: 'Juni 2026 - Sekarang',
     description:
-      'Merancang dan membangun arsitektur RESTful API performa tinggi untuk sistem pemrosesan transaksi klien berskala besar menggunakan NestJS dan Laravel.\n\nMengembangkan arsitektur aplikasi monolitik terstruktur dan modular microservices dengan validasi skema ketat (DTO/Form Request), autentikasi aman, dan pemisahan lapisan logika bisnis (Clean Architecture).\n\nMelakukan pemodelan basis data relasional (PostgreSQL & MySQL), perancangan skema multi-entitas, serta optimasi indeks kueri guna meminimalkan beban latensi server.',
+      'Memegang tanggung jawab rekayasa perangkat lunak secara menyeluruh (full-stack end-to-end) di software house penyedia solusi digital untuk membangun produk dan sistem klien enterprise.\n\nMerancang dan membangun arsitektur RESTful API transaksi tinggi menggunakan NestJS dan Laravel dengan validasi skema ketat (DTO/Form Request), autentikasi terproteksi, serta pemisahan lapisan domain bisnis terstruktur.\n\nMelakukan pemodelan basis data relasional (PostgreSQL & MySQL), perancangan skema multi-entitas, optimasi indeks kueri, serta integrasi antarmuka web modern berbasis TypeScript dan Tailwind CSS.',
     technologies: [
       'NestJS',
       'TypeScript',

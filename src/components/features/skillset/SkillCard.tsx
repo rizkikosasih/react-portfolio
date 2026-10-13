@@ -1,33 +1,17 @@
-import { cn } from '@/utils'
 import type { SkillCardProps } from './skill.types'
 
-const SkillCard = ({
-  title,
-  type,
-  Icon,
-  colorClass,
-  isPriority,
-}: SkillCardProps) => {
+const SkillCard = ({ title, type, Icon }: SkillCardProps) => {
   return (
-    <div
-      className={cn(
-        'group bg-card hover:border-primary/40 relative flex h-full flex-col items-center justify-center rounded-3xl border p-6 text-center transition-all duration-300 hover:-translate-y-1',
-        isPriority && 'ring-primary/40 shadow-primary/20 shadow-lg ring-1',
-      )}
-    >
-      {isPriority && (
-        <div className="bg-primary/10 pointer-events-none absolute -inset-1 -z-10 rounded-3xl blur-xl" />
-      )}
-
-      <div className="bg-primary/5 group-hover:bg-primary/10 mb-4 rounded-2xl p-4 transition-all">
-        <Icon
-          className={`h-8 w-8 transition-transform group-hover:scale-110 ${colorClass}`}
-        />
+    <div className="group bg-card border-border hover:border-foreground/30 flex h-full flex-col items-center justify-center rounded-2xl border p-4 text-center shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sm">
+      <div className="bg-muted/70 group-hover:bg-accent mb-3 flex h-12 w-12 items-center justify-center rounded-xl transition-colors duration-150">
+        <Icon className="text-foreground group-hover:text-primary h-6 w-6 transition-colors duration-150" />
       </div>
 
-      <h3 className="text-sm font-bold">{title}</h3>
+      <h3 className="text-foreground text-sm font-bold tracking-tight">
+        {title}
+      </h3>
 
-      <span className="text-muted-foreground mt-1.5 text-[10px] font-medium tracking-widest uppercase">
+      <span className="text-muted-foreground mt-1 text-[11px] font-semibold tracking-wider uppercase">
         {type}
       </span>
     </div>

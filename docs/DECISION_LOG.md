@@ -30,3 +30,9 @@
 - **Keputusan**: Menghapus total integrasi Sanity CMS dan memigrasikan seluruh struktur data ke modul statis terpusat bertipe data TypeScript (`src/data/*.ts`) serta memindahkan aset media biner ke direktori `public/`.
 - **Konsekuensi**: Kode antarmuka menjadi sepenuhnya sinkron, menghilangkan kebergantungan runtime API pihak ketiga, mempercepat build dan render time, serta menyederhanakan pemeliharaan konten langsung via Git.
 
+## ADR-006: Modernisasi Visual UI/UX, Eliminasi Klise AI, dan Akselerasi GPU
+- **Status**: Diterima
+- **Konteks**: Antarmuka sebelumnya memuat ornamen klise AI generatif (pendaran neon, palet warna pelangi jenuh, blob blur bertumpuk), pelanggaran reflow tata letak dokumen pada accordion dan progress bar, serta rasio kontras teks yang rentan pudar saat terkena pantulan sinar matahari di luar ruangan.
+- **Keputusan**: Mengeliminasi token `--primary-glow`, menyesuaikan token OKLCH ke rasio kontras WCAG AAA (*outdoor sunlight legibility*), merestrukturisasi Bento Grid ke empat klaster domain fungsional simetris, mengganti animasi dimensi Framer Motion menjadi ekspansi CSS Grid dan GPU `scaleX` bebas reflow, menyajikan frame foto presisi dan thumbnail 16:10 bersih, serta melengkapi affordance navigasi drag-to-scroll dan tombol salin surel.
+- **Konsekuensi**: Estetika visual beralih menjadi profesional terstruktur (*human-crafted*), keterbacaan tetap terjaga di bawah sinar matahari langsung, frame rate interaksi stabil pada thread komposit GPU, dan tata letak seimbang di seluruh resolusi layar.
+

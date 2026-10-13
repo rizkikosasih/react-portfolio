@@ -11,19 +11,12 @@ export const ExperienceItem = ({
   return (
     <div
       className={cn(
-        'relative rounded-3xl border transition-all duration-200',
+        'relative rounded-2xl border transition-all duration-200',
         isActive
-          ? 'border-primary/40 bg-muted/20 scale-[1.01] shadow-md'
-          : 'border-border/60 hover:bg-muted/10',
+          ? 'border-primary/50 bg-muted/40 shadow-xs'
+          : 'border-border bg-card hover:border-border/80 hover:bg-muted/20',
       )}
     >
-      <div
-        className={cn(
-          'absolute top-6 -left-3 hidden h-2 w-2 rounded-full md:block',
-          isActive ? 'bg-primary/60' : 'bg-transparent',
-        )}
-      />
-
       <ExperienceHeader data={data} isActive={isActive} onToggle={onToggle} />
 
       <ExperienceBody data={data} isActive={isActive} />

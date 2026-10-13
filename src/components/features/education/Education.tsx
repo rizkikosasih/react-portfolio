@@ -13,11 +13,11 @@ const Education = () => {
   }
 
   const itemVariants: Variants = {
-    hidden: { y: 20, opacity: 0 },
+    hidden: { y: 16, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
-      transition: { duration: 0.5 },
+      transition: { duration: 0.25, ease: 'easeOut' },
     },
   }
 

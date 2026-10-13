@@ -14,7 +14,7 @@ export const projectsData: ProjectData[] = [
     title: 'Portofolio Website',
     description:
       'Aplikasi portofolio web responsif yang dibangun menggunakan React 19, TypeScript, dan Tailwind CSS v4. Mengimplementasikan arsitektur Content-as-Code statis dengan isolasi modul data terpusat dan animasi micro-interaction berbasis Framer Motion.',
-    image: '/images/projects/portfolio.png',
+    image: '/og-image.svg',
     primaryStack: 'REACT + TYPESCRIPT',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vite'],
     github: 'https://github.com/rizkikosasih/portfolio',

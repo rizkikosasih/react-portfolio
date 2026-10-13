@@ -4,12 +4,11 @@ import SkillGrid from './SkillGrid'
 
 const Skillset = () => {
   return (
-    <div className="relative">
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-size-[40px_40px]" />
-
+    <div className="relative space-y-8">
       <SectionHeader
         title="Keahlian Teknis"
-        subtitle="Bahasa pemrograman, framework, basis data, dan alat pengembangan yang digunakan dalam produksi."
+        subtitle="Bahasa pemrograman, framework, basis data, dan alat rekayasa perangkat lunak yang digunakan dalam produksi."
+        className="mb-0"
       />
 
       <SkillGrid skills={skillsData} />
