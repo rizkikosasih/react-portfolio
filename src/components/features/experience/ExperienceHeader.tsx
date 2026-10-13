@@ -1,4 +1,5 @@
 import type { ExperienceHeaderProps } from './experience.types'
+import { ChevronDown } from 'lucide-react'
 import { cn } from '@/utils'
 import { getExperienceSummary } from './experience.helpers'
 
@@ -11,37 +12,42 @@ export const ExperienceHeader = ({
     <button
       onClick={onToggle}
       className={cn(
-        'flex w-full cursor-pointer flex-col justify-between p-5 text-left transition-all duration-200 sm:flex-row sm:items-start',
+        'flex w-full cursor-pointer items-start justify-between p-5 text-left transition-colors duration-150',
         isActive
-          ? 'text-foreground opacity-100'
-          : 'text-muted-foreground opacity-90',
+          ? 'text-foreground'
+          : 'text-foreground/90 hover:text-foreground',
       )}
       aria-expanded={isActive}
     >
-      <div className="w-full space-y-1 sm:max-w-[70%] md:max-w-[80%] lg:max-w-[85%] xl:max-w-[90%]">
-        <h3 className="text-lg leading-tight font-bold">{data.role}</h3>
-
-        <div className="flex flex-col space-y-1 sm:block">
-          <p className="text-muted-foreground text-sm font-medium">
-            {data.company}
-          </p>
-
-          <span className="text-muted-foreground block text-xs sm:hidden">
+      <div className="w-full space-y-1 pr-4">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+          <h3 className="text-foreground text-base font-bold tracking-tight sm:text-lg">
+            {data.role}
+          </h3>
+          <span className="border-border bg-muted/80 text-muted-foreground w-fit rounded-full border px-2.5 py-0.5 text-xs font-semibold">
             {data.date}
           </span>
         </div>
 
+        <p className="text-muted-foreground text-sm font-semibold">
+          {data.company}
+        </p>
+
         {!isActive && (
-          <p className="text-muted-foreground wrap-break-words mt-2 text-xs leading-relaxed whitespace-normal">
-            {getExperienceSummary(data.description ?? '')}{' '}
-            <span className="text-primary/60 font-medium">Lihat Detail</span>
+          <p className="text-muted-foreground mt-2 line-clamp-2 text-xs leading-relaxed font-normal">
+            {getExperienceSummary(data.description ?? '')}
           </p>
         )}
       </div>
 
-      <span className="text-muted-foreground hidden text-sm whitespace-nowrap sm:block">
-        {data.date}
-      </span>
+      <div
+        className={cn(
+          'border-border bg-muted/60 text-muted-foreground mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-transform duration-200',
+          isActive && 'bg-accent text-foreground rotate-180',
+        )}
+      >
+        <ChevronDown className="h-4 w-4" />
+      </div>
     </button>
   )
 }

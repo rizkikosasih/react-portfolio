@@ -9,37 +9,38 @@ const ProjectCard = ({ project, variants }: ProjectCardProps) => {
     project
 
   return (
-    <motion.div
+    <motion.article
       variants={variants}
-      whileHover={{ y: -10 }}
-      className="group bg-card hover:border-primary/50 hover:shadow-primary/10 flex h-full min-h-125 flex-col overflow-hidden rounded-[2rem] border transition-all duration-500 hover:shadow-2xl md:h-137.5"
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
+      className="group bg-card border-border hover:border-foreground/30 flex h-full min-h-[30rem] flex-col overflow-hidden rounded-2xl border shadow-xs transition-all duration-200 hover:shadow-md"
     >
-      <ProjectImage image={image} title={title} github={github} demo={demo} />
+      <ProjectImage image={image} title={title} />
 
-      <div className="flex flex-1 flex-col p-8">
+      <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-primary text-[10px] font-bold tracking-[0.3em] uppercase">
+          <span className="border-border bg-muted/80 text-foreground rounded-full border px-2.5 py-0.5 text-xs font-semibold">
             {primaryStack ?? ''}
           </span>
-
-          <div className="can-hover:hidden flex shrink-0 items-center gap-2 lg:hidden">
-            <ProjectActions github={github} demo={demo} isCompact />
-          </div>
         </div>
 
-        <h3 className="mt-3 text-lg font-bold tracking-tight uppercase has-hover:text-2xl">
+        <h3 className="text-foreground mt-3 text-lg font-bold tracking-tight">
           {title}
         </h3>
 
-        <p className="text-muted-foreground mt-4 text-xs leading-relaxed md:text-sm">
+        <p className="text-muted-foreground mt-2 text-sm leading-relaxed font-normal">
           {description}
         </p>
 
-        <div className="mt-auto pt-6">
+        <div className="mt-4">
           <ProjectTags tags={tags} />
         </div>
+
+        <div className="border-border/60 mt-auto border-t pt-5">
+          <ProjectActions github={github} demo={demo} />
+        </div>
       </div>
-    </motion.div>
+    </motion.article>
   )
 }
 

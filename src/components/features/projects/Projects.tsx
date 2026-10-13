@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
+import { MoveHorizontal, ChevronLeft, ChevronRight } from 'lucide-react'
 import { projectsData } from '@/data'
 import { SectionHeader } from '@/components/layout'
 
@@ -41,6 +42,20 @@ const Projects = () => {
       setActiveIndex(index)
     }
   }, [totalItems])
+
+  const scrollPrev = useCallback(() => {
+    const container = containerRef.current
+    if (!container) return
+    const cardWidth = container.firstElementChild?.clientWidth || 320
+    container.scrollBy({ left: -(cardWidth + 24), behavior: 'smooth' })
+  }, [])
+
+  const scrollNext = useCallback(() => {
+    const container = containerRef.current
+    if (!container) return
+    const cardWidth = container.firstElementChild?.clientWidth || 320
+    container.scrollBy({ left: cardWidth + 24, behavior: 'smooth' })
+  }, [])
 
   const handleMouseDown = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const container = containerRef.current
@@ -127,11 +142,40 @@ const Projects = () => {
   }, [totalItems])
 
   return (
-    <section className="space-y-10">
-      <SectionHeader
-        title="Proyek Pilihan"
-        subtitle="Koleksi implementasi rekayasa perangkat lunak dan arsitektur sistem yang pernah dibangun."
-      />
+    <section className="space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeader
+          title="Proyek Pilihan"
+          subtitle="Koleksi implementasi rekayasa perangkat lunak dan arsitektur sistem yang pernah dibangun."
+          className="mb-0"
+        />
+
+        <div className="flex items-center gap-3 self-start sm:self-auto">
+          <div className="border-border bg-muted/80 text-foreground hidden items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold md:flex">
+            <MoveHorizontal className="text-primary h-3.5 w-3.5" />
+            <span>Geser untuk Menjelajah</span>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={scrollPrev}
+              disabled={activeIndex === 0}
+              aria-label="Proyek sebelumnya"
+              className="border-border bg-card text-foreground hover:bg-muted flex h-9 w-9 items-center justify-center rounded-full border shadow-xs transition-colors duration-150 focus:outline-hidden disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              onClick={scrollNext}
+              disabled={activeIndex === totalItems - 1}
+              aria-label="Proyek selanjutnya"
+              className="border-border bg-card text-foreground hover:bg-muted flex h-9 w-9 items-center justify-center rounded-full border shadow-xs transition-colors duration-150 focus:outline-hidden disabled:opacity-40"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
 
       <motion.div
         ref={containerRef}
@@ -145,12 +189,12 @@ const Projects = () => {
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseLeave}
         onClickCapture={handleClickCapture}
-        className="scrollbar-hide relative flex w-full cursor-grab touch-pan-x touch-pan-y snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-smooth py-10 select-none active:cursor-grabbing"
+        className="scrollbar-hide relative flex w-full cursor-grab touch-pan-x touch-pan-y snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain scroll-smooth py-6 select-none active:cursor-grabbing"
       >
         {projects.map((project) => (
           <div
             key={project.title}
-            className="w-[75vw] shrink-0 snap-center sm:w-[48vw] md:w-[40vw] lg:w-[31%] xl:w-[30%]"
+            className="w-[85vw] shrink-0 snap-center sm:w-[50vw] md:w-[42vw] lg:w-[32%] xl:w-[31%]"
           >
             <ProjectCard project={project} variants={cardVariants} />
           </div>

@@ -11,6 +11,4 @@ export interface SkillCardProps {
   title: string
   type: SkillType
   Icon: ComponentType<{ className?: string }>
-  colorClass: string
-  isPriority?: boolean
 }

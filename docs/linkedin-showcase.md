@@ -1,88 +1,130 @@
-# 💼 LinkedIn Project Showcase Guide
+# LinkedIn Project Showcase Guide
 
-Dokumen ini berisi panduan siap pakai untuk mengunggah proyek **Portfolio** ke profil LinkedIn Anda (baik sebagai entri di bagian **Projects** maupun sebagai postingan **Update Status/Feed**).
+Dokumen panduan untuk mempublikasikan proyek portofolio ke profil LinkedIn (bagian **Projects** dan postingan feed).
 
 ---
 
-## 📌 Bagian 1: LinkedIn Profile - Add Project
+## Bagian 1: LinkedIn Profile - Add Project
 
-Gunakan informasi berikut saat menambahkan proyek baru di bagian **Projects** pada profil LinkedIn Anda:
+Gunakan informasi berikut saat menambahkan entri proyek baru di bagian **Projects** pada profil LinkedIn:
 
 ### 1. Title / Nama Proyek
-* **Pilihan 1 (Fokus Transisi Teknologi - Direkomendasikan)**:
-  `Personal Portfolio: Transitioning from PHP Native to React 19, TypeScript & Headless CMS`
-* **Pilihan 2 (Fokus Peran & Stack)**:
-  `Modern Full-Stack Developer Portfolio (React 19, Vite, TypeScript & Sanity.io)`
+- **Pilihan 1 (Fokus Kapabilitas Teknis & Arsitektur - Direkomendasikan)**:
+  `Personal Portfolio: Content-as-Code Architecture (React 19, TypeScript & Tailwind CSS v4)`
+- **Pilihan 2 (Fokus Peran Profesional)**:
+  `Backend & Full-Stack Engineer Portfolio Showcase (React 19, Vite & TypeScript)`
 
 ### 2. Associated With
-* Pilih `Self-Employed` atau hubungkan dengan pengalaman kerja relevan yang sedang Anda jalani.
+- Hubungkan dengan pengalaman kerja relevan atau pilih `Self-Employed`.
 
 ### 3. Project URL
-* Masukkan URL live deployment Vercel Anda (misalnya: `https://portfolio-rizkikosasih.vercel.app`).
+- Masukkan URL live deployment (contoh: `https://portfolio-rizkikosasih.vercel.app`).
 
 ### 4. Description (Deskripsi Proyek)
-*Salin teks di bawah ini (Pilihlah salah satu bahasa yang Anda gunakan di LinkedIn):*
 
-#### 🇮🇩 Versi Bahasa Indonesia:
+#### Versi Bahasa Indonesia:
 ```text
-Portfolio adalah showcase teknis interaktif yang dirancang untuk menggambarkan transisi karir saya dari PHP Native menuju ekosistem Web Modern Full-Stack/Backend. Fokus utama proyek ini adalah Type Safety, Data Integrity, dan Scalable Architecture.
+Portfolio adalah aplikasi web Single Page Application (SPA) responsif yang dibangun untuk menyajikan rekam jejak teknis saya sebagai Backend & Full-Stack Engineer dengan 4+ tahun pengalaman kerja enterprise. Dibangun dengan fokus utama pada Type Safety ketat, performa render tinggi, dan aksesibilitas kontras WCAG AA/AAA.
 
-Fitur & Keunggulan Utama:
-- Interactive & Responsive UI: Dilengkapi galeri proyek horizontal yang mendukung drag-to-scroll (seret mouse) dengan kustomisasi snap alignment, serta menu navigasi HP yang responsif menggunakan Framer Motion.
-- Technical Excellence (Backend Mindset): Integrasi penuh Sanity Typegen untuk memastikan Zero-Any policy pada data CMS, serta proteksi Data Integrity (Nullish Coalescing) untuk mencegah crash.
-- Offline Caching & Mock System: Implementasi data mock lokal untuk efisiensi pengembangan offline tanpa memakan kuota API Sanity CMS.
-- Performance First: Kecepatan memuat yang optimal dengan optimalisasi gambar on-the-fly (@sanity/image-url) dan pembersihan modul yang tidak terpakai (tree-shaking).
+Fitur & Arsitektur Utama:
+- Content-as-Code Architecture: Manajemen konten statis terpusat menggunakan modul TypeScript murni tanpa runtime API overhead, menjamin keandalan data dan kecepatan muat instan.
+- Akselerasi GPU & Eliminasi Reflow: Mikro-interaksi galeri proyek horizontal berbasis drag-to-scroll, progress bar scaleX, dan accordion riwayat karier berbasis transisi CSS Grid bebas layout reflow.
+- High-Contrast Design System: Skala tipografi modular Geist Variable dan token warna OKLCH berstandar WCAG AAA yang tetap terbaca jelas di bawah paparan sinar matahari luar ruangan.
+- Zero-Any Strict Typing: Penerapan interface TypeScript komprehensif pada seluruh komponen antarmuka dan dataset.
 
-Stack Teknologi: React 19, Vite, TypeScript, Tailwind CSS, Shadcn UI, Framer Motion, Sanity.io (Headless CMS).
+Stack Teknologi: React 19, Vite, TypeScript, Tailwind CSS v4, Framer Motion, Radix UI.
 ```
 
-#### 🇬🇧 Versi Bahasa Inggris (Rekomendasi untuk jangkauan HR global):
+#### Versi Bahasa Inggris:
 ```text
-Portfolio is a modern personal showcase designed to highlight my professional transition from PHP Native development to a modern Full-Stack/Backend ecosystem. The architecture is heavily engineered around Type Safety, Data Integrity, and Performance.
+Personal portfolio Single Page Application (SPA) engineered to showcase my technical track record as a Backend & Full-Stack Engineer with 4+ years of enterprise experience. The system is architected around strict Type Safety, zero-reflow GPU performance, and high-contrast WCAG AA/AAA accessibility.
 
-Key Features & Implementations:
-- Fluid Draggable Gallery: Custom drag-to-scroll desktop behavior on the Projects gallery with snap-alignment and drag-start overrides to prevent accidental click triggers.
-- Mobile Navigation Menu: Animated, glassmorphic dropdown panel utilizing React 19 and Framer Motion's AnimatePresence for optimal mobile responsiveness.
-- Zero-Any Policy & Type Safety: Full integration with Sanity Typegen for automated type safety across all CMS schemas.
-- High-Performance Caching: Offline development mocks to bypass live API calls, combined with modern TSConfig structures.
+Key Implementations:
+- Content-as-Code Architecture: Centralized TypeScript static modules eliminating third-party CMS runtime dependencies and latency overhead.
+- GPU-Accelerated Micro-Interactions: Fluid horizontal drag-to-scroll project gallery, scaleX indicator, and CSS Grid zero-reflow accordion transitions.
+- Outdoor Legibility Design System: Geist Variable modular typography and high-contrast OKLCH tokens engineered for outdoor sunlight visibility.
+- Zero-Any Type Safety: Full TypeScript interfaces across all data contracts and UI component primitives.
 
-Tech Stack: React 19, Vite, TypeScript, Tailwind CSS, Shadcn UI, Framer Motion, Sanity.io (Headless CMS).
+Tech Stack: React 19, Vite, TypeScript, Tailwind CSS v4, Framer Motion, Radix UI.
 ```
 
 ### 5. Skills (Keahlian untuk Di-tag di LinkedIn)
-Tag keahlian-keahlian berikut pada entri proyek Anda agar profil Anda teroptimasi SEO LinkedIn:
-* `React.js`
-* `TypeScript`
-* `Vite`
-* `Tailwind CSS`
-* `Sanity.io` (atau `Headless CMS`)
-* `Framer Motion`
-* `Software Architecture`
-* `Frontend Development`
-* `Web Performance Optimization`
+- `React.js`
+- `TypeScript`
+- `Vite`
+- `Tailwind CSS`
+- `NestJS`
+- `Laravel`
+- `RESTful API`
+- `Software Architecture`
+- `Frontend Development`
+- `Docker`
 
 ---
 
-## 📢 Bagian 2: LinkedIn Status Update (Post Template)
+## Bagian 2: LinkedIn Status Update (Post Template)
 
-Untuk membagikan proyek ini ke feed LinkedIn Anda guna menarik perhatian rekruter dan koneksi Anda, Anda bisa menggunakan template postingan berikut:
+Template postingan feed untuk membagikan rilis portofolio:
 
-### Draf Postingan Feed LinkedIn:
 ```text
-🚀 Excited to share my newly updated personal portfolio (Portfolio)!
+Senang dapat membagikan portofolio rekayasa web terbaru saya.
 
-Proyek ini bukan sekadar portofolio biasa, melainkan representasi perjalanan teknis saya dalam melakukan transisi dari PHP Native menuju ekosistem Web Modern Full-Stack & Backend.
+Sebagai Backend & Full-Stack Engineer dengan 4+ tahun pengalaman dalam membangun sistem transaksi tinggi, RESTful API, dan arsitektur enterprise (NestJS, Laravel, PostgreSQL, Docker), portofolio ini saya bangun untuk mendemonstrasikan standar rekayasa perangkat lunak modern:
 
-Dalam membangun portfolio ini, saya berfokus penuh pada best practices software engineering:
-🔹 Type Safety: Menerapkan Zero-Any Policy dengan integrasi penuh Sanity Typegen.
-🔹 Premium UX: Membuat galeri projek kustom yang mendukung drag-to-scroll (seret mouse) dengan transisi snap-alignment yang mulus, serta navigasi mobile yang responsif.
-🔹 Data Integrity & Caching: Proteksi nullish coalescing agar situs tidak crash saat data CMS kosong, didukung sistem offline-mock data untuk efisiensi local development.
-🔹 Optimization: Performa super ringan menggunakan React 19, Vite, dan Tailwind CSS v4.
+- Content-as-Code: Seluruh konten dikelola langsung via modul TypeScript statis terpusat tanpa ketergantungan API pihak ketiga, menghasilkan latensi muat instan.
+- GPU-Accelerated Interactions: Galeri proyek horizontal dengan navigasi drag-to-scroll, indikator progres scaleX, dan accordion riwayat pengalaman kerja bebas layout reflow.
+- Outdoor Sunlight Legibility: Desain token OKLCH berkontras tinggi (WCAG AAA) dan tipografi modular Geist yang tetap terbaca tajam di luar ruangan.
+- Zero-Any Policy: Integritas tipe data ketat di seluruh modul antarmuka.
 
-Check out my live portfolio here: [MASUKKAN_LINK_PORTFOLIO]
-Or explore the codebase on GitHub: [MASUKKAN_LINK_GITHUB]
+Tautan live demo: [MASUKKAN_LINK_PORTFOLIO]
+Repositori GitHub: [MASUKKAN_LINK_GITHUB]
 
-Special thanks to the open-source community for the modern libraries like Framer Motion and Shadcn UI that made this possible!
-
-#softwareengineering #webdevelopment #reactjs #typescript #headlesscms #sanity #fullstack #tailwindcss #frontend
+#softwareengineering #webdevelopment #reactjs #typescript #tailwindcss #fullstack #backend #frontend
 ```
+
+---
+
+## Bagian 3: LinkedIn Profile - Add Experience
+
+Gunakan formulir berikut saat menambahkan entri pekerjaan baru di bagian **Experience** pada profil LinkedIn Anda:
+
+### 1. Form Fields
+- **Title**: `Backend / Full-Stack Developer`
+- **Employment Type**: `Full-time` (atau sesuaikan dengan kontrak kerja)
+- **Company Name**: `PT Semesta Mahadata Indonesia`
+- **Location**: `Jakarta, Indonesia` (atau sesuaikan lokasi)
+- **Location Type**: `On-site` / `Hybrid` / `Remote`
+- **Start Date**: `Juni 2026 - Present` (Centang *I am currently working in this role*)
+
+### 2. Description (Deskripsi Pengalaman Kerja)
+
+#### Versi Bahasa Indonesia:
+```text
+Sebagai developer di software house penyedia solusi digital, memegang tanggung jawab rekayasa perangkat lunak secara menyeluruh (end-to-end) dalam membangun produk aplikasi untuk klien enterprise, mencakup perancangan arsitektur sistem, backend API, pemodelan basis data, antarmuka pengguna, hingga kesiapan produksi.
+
+Fokus Teknis & Pencapaian Arsitektur:
+- Mengembangkan solusi aplikasi web secara menyeluruh (full-stack end-to-end), mengintegrasikan arsitektur backend performa tinggi (NestJS & Laravel) dengan antarmuka web modern responsif (TypeScript & Tailwind CSS).
+- Merancang dan membangun arsitektur RESTful API transaksi tinggi dengan validasi skema ketat (DTO/Form Request), autentikasi terproteksi, serta pemisahan lapisan domain bisnis terstruktur.
+- Merancang skema basis data relasional multi-entitas (PostgreSQL & MySQL) serta melakukan optimasi indeks kueri guna meminimalkan beban latensi pada pemrosesan volume data besar.
+- Mengawal siklus penuh pengiriman perangkat lunak (SDLC), mulai dari penerjemahan kebutuhan teknis klien, integrasi sistem, hingga deployment produksi.
+```
+
+#### Versi Bahasa Inggris:
+```text
+Serving as a core developer at an enterprise software house, responsible for delivering complete end-to-end software solutions for enterprise clients—spanning system architecture, high-throughput backend APIs, relational database modeling, responsive frontend implementation, and production deployment.
+
+Key Technical Implementations & Architecture:
+- Engineered complete end-to-end web applications (full-stack), seamlessly connecting scalable backend services (NestJS & Laravel) with responsive modern client interfaces (TypeScript & Tailwind CSS).
+- Architected high-throughput RESTful APIs with strict schema validation (DTOs/Form Requests), secure authentication, and clear business logic separation.
+- Designed complex multi-entity relational database models (PostgreSQL & MySQL) and implemented query indexing optimizations to handle heavy transactional loads with low latency.
+- Executed the full software development lifecycle (SDLC), from translating client business requirements into technical architectures to third-party integration and production release.
+```
+
+### 3. Skills to Tag (Keahlian untuk Ditautkan pada Entri Ini)
+Pilih hingga 5 keahlian utama untuk ditautkan langsung pada posisi ini:
+- `NestJS`
+- `Laravel`
+- `PostgreSQL`
+- `RESTful API`
+- `TypeScript`
+

@@ -9,12 +9,12 @@ interface SectionWrapperProps {
 
 const SectionWrapper = ({ id, children, className }: SectionWrapperProps) => {
   return (
-    <section id={id} className={`relative py-24 ${className || ''}`}>
+    <section id={id} className={`relative py-12 md:py-16 ${className || ''}`}>
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
         className="mx-auto max-w-7xl px-6"
       >
         {children}

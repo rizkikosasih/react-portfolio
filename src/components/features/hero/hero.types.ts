@@ -12,7 +12,3 @@ export interface HeroContentProps {
 }
 
 export type { HeroData }
-
-export interface HeroBlobProps {
-  className: string
-}

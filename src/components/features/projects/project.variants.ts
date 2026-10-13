@@ -6,6 +6,10 @@ export const containerVariants: Variants = {
 }
 
 export const cardVariants: Variants = {
-  hidden: { y: 30, opacity: 0 },
-  visible: { y: 0, opacity: 1, transition: { duration: 0.5, ease: 'easeOut' } },
+  hidden: { y: 20, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.25, ease: 'easeOut' },
+  },
 }

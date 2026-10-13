@@ -2,6 +2,45 @@
 
 Semua perubahan pada proyek portfolio-app dicatat dalam berkas ini.
 
+## [2.3.0] - 2026-10-13
+
+### Ditambahkan
+- Status indikator ketersediaan kerja pada navigasi Navbar dan bingkai foto profil Hero.
+- Badge metadata spesialisasi teknis ("Backend & Full-Stack Engineer" dan "4+ Tahun Pengalaman Enterprise") pada Hero.
+- Jalur statistik kuantitatif (HeroMetrics) berisi rekam jejak faktual pengalaman kerja, institusi profesional, dan spesialisasi teknis pada kolom kiri Hero.
+- Kartu status posisi aktif dan klaster stack produksi (HeroStatusCard) pada kolom kanan Hero.
+- Lapisan tekstur kisi ambien cetak biru (blueprint grid) dengan masking radial pada latar seksi Hero.
+- Affordance visual penunjuk gestur ("Geser untuk Menjelajah") dan tombol panah navigasi sekunder pada galeri proyek horizontal.
+- Ikon penunjuk ekspansi chevron dengan rotasi 200ms pada header accordion pengalaman kerja.
+- Tombol aksi penyalinan alamat surel langsung pada panel kontak.
+- Konfigurasi empat klaster domain fungsional keahlian teknis pada modul pembantu keahlian.
+
+### Diubah
+- Nilai token warna OKLCH pada `src/styles/index.css` menuju standar rasio kontras WCAG AAA, peredaman silau kanvas mode terang (`oklch(0.96 0 0)`), dan keterbacaan di bawah sinar matahari langsung.
+- Spesifikasi token tipografi modular Geist dan batas radius pada `docs/registry/COMPONENT_TOKENS.md`.
+- Desain bingkai foto profil Hero menjadi lingkaran presisi dengan garis batas netral.
+- Rasio thumbnail kartu proyek menjadi 16:10 bersih dengan tombol aksi terintegrasi di area bawah kartu.
+- Progress bar indikator galeri proyek menjadi animasi scaleX berbasis akselerasi GPU tanpa kalkulasi ulang tata letak.
+- Tata letak kisi keahlian (SkillGrid) menjadi empat kelompok domain fungsional simetris dengan ikon monokromatik netral.
+- Mekanisme ekspansi accordion riwayat pekerjaan (ExperienceBody) menjadi transisi baris CSS Grid bebas kalkulasi ulang tata letak.
+- Format kartu riwayat pendidikan (EducationCard) menjadi kartu kredensial dua kolom formal.
+- Standar padding vertikal pembungkus seksi (SectionWrapper) dari py-24 menjadi py-12 md:py-16 untuk menyeimbangkan ritme jarak antar-seksi.
+- Durasi transisi interaksi mikro di seluruh komponen antarmuka menjadi rentang 150ms-250ms.
+- Rujukan gambar metadata Open Graph dan thumbnail galeri proyek Portofolio Website beralih menggunakan berkas vektor `public/og-image.svg`.
+- Penulisan teks deskripsi ajakan komunikasi pada panel kontak menjadi gaya bahasa alami dan profesional.
+- Dokumen rujukan `docs/linkedin-showcase.md` sesuai arsitektur Content-as-Code dan profil 4+ tahun pengalaman kerja enterprise.
+
+### Dihapus
+- Variabel `--primary-glow` dan pendaran aura neon pada seluruh kartu antarmuka.
+- Berkas template yang tidak digunakan `src/App.css` dan `src/components/features/hero/HeroProfileBlob.tsx`.
+- Berkas komponen `src/components/ui/skeleton.tsx` yang tidak lagi digunakan pasca-migrasi Content-as-Code.
+- Aset biner dan ikon usang `src/assets/blob-profile.svg`, `src/assets/hero.png`, `src/assets/icons/react.svg`, `src/assets/icons/vite.svg`, dan `src/assets/icons/z404z.svg`.
+- Berkas gambar penyamaran usang `public/og-image.png` dan `public/images/projects/portfolio.png`.
+- Direktori kosong `src/pages`.
+- Duplikasi gambar latar belakang kabur pada thumbnail proyek.
+- Ornamen bola pendaran dan garis gradien melebar pada kartu riwayat pendidikan.
+- Kelas stylesheet warna yang tidak terdaftar pada komponen kontak.
+
 ## [2.2.0] - 2026-10-13
 
 ### Ditambahkan

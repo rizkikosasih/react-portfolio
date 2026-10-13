@@ -5,43 +5,45 @@ export const getTechMeta = (tech: string): TechMeta => {
   const key = tech.toLowerCase().replace(/\s/g, '')
 
   switch (key) {
-    // Backend
     case 'php':
     case 'nodejs(expressjs)':
     case 'yii2':
+    case 'nestjs':
+    case 'laravel':
       return {
         icon: Server,
-        color: 'text-blue-400',
+        color: 'text-foreground',
       }
 
-    // Database
     case 'postgresql':
     case 'mysql':
     case 'oracledb':
       return {
         icon: Database,
-        color: 'text-emerald-400',
+        color: 'text-foreground',
       }
 
-    // Frontend / UI
     case 'jquery':
     case 'bootstrap':
+    case 'tailwind':
+    case 'tailwindcss':
+    case 'react':
+    case 'typescript':
       return {
         icon: Globe,
-        color: 'text-violet-400',
+        color: 'text-foreground',
       }
 
-    // Tools / reporting
     case 'jsreport':
       return {
         icon: FileText,
-        color: 'text-amber-400',
+        color: 'text-foreground',
       }
 
     default:
       return {
         icon: Code,
-        color: 'text-muted-foreground',
+        color: 'text-foreground',
       }
   }
 }
