@@ -9,8 +9,6 @@ lerna-debug.log*
 
 # Dependencies
 node_modules
-# Tambahkan ini untuk mengamankan folder studio
-/studio/node_modules
 dist
 dist-ssr
 *.local
@@ -18,7 +16,6 @@ dist-ssr
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-# Tambahkan ini agar settings.json yang kita buat tadi juga tersimpan di Git
 !.vscode/settings.json
 .idea
 .DS_Store
@@ -28,20 +25,14 @@ dist-ssr
 *.sln
 *.sw?
 
-# Sanity & Env
-# Abaikan hasil build studio agar tidak bentrok dengan build Vite
-/studio/dist
+# Environment
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
-
-# Vercel (Persiapan Langkah 1 & 4)
-.vercel
-
-# Custome Ignore
-src/mocks/*
-
-.vercel
 .env*.local
+
+# Deployment
+.vercel
+

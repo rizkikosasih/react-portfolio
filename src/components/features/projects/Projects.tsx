@@ -1,26 +1,20 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
-import { useSanity } from '@/hooks/useSanity'
-import { projectQuery } from '@/lib/sanity'
+import { projectsData } from '@/data'
 import { SectionHeader } from '@/components/layout'
 
 import type { ProjectData } from './project.types'
 import { containerVariants, cardVariants } from './project.variants'
 
 import ProjectCard from './ProjectCard'
-import ProjectSkeleton from './ProjectSkeleton'
 import ProjectIndicators from './ProjectIndicators'
 
 const Projects = () => {
   const [activeIndex, setActiveIndex] = useState(0)
   const containerRef = useRef<HTMLDivElement>(null)
-  const { data, loading } = useSanity<ProjectData[]>(projectQuery)
-
-  const projects: ProjectData[] = data || []
-
+  const projects: ProjectData[] = projectsData
   const totalItems = projects.length
 
-  // Refs for drag-to-scroll functionality
   const isDown = useRef(false)
   const isDragging = useRef(false)
   const startX = useRef(0)
@@ -48,7 +42,6 @@ const Projects = () => {
     }
   }, [totalItems])
 
-  // Mouse drag scroll event handlers
   const handleMouseDown = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const container = containerRef.current
     if (!container) return
@@ -58,7 +51,6 @@ const Projects = () => {
     startX.current = e.clientX
     scrollLeftVal.current = container.scrollLeft
 
-    // Temporarily override smooth behavior & scroll snap for direct responsive drag
     container.style.scrollSnapType = 'none'
     container.style.scrollBehavior = 'auto'
   }, [])
@@ -68,12 +60,11 @@ const Projects = () => {
     const container = containerRef.current
     if (!container) return
 
-    const walk = (e.clientX - startX.current) * 1.5 // Drag sensitivity multiplier based on clientX
+    const walk = (e.clientX - startX.current) * 1.5
 
     const moveX = Math.abs(e.clientX - dragStartPos.current.x)
     const moveY = Math.abs(e.clientY - dragStartPos.current.y)
 
-    // Only start drag scroll if moved past a threshold of 5 pixels
     if (moveX > 5 || moveY > 5) {
       isDragging.current = true
       container.scrollLeft = scrollLeftVal.current - walk
@@ -98,7 +89,6 @@ const Projects = () => {
     }
   }, [])
 
-  // Block clicks on anchors/buttons inside cards during drag
   const handleClickCapture = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (isDragging.current) {
@@ -136,13 +126,11 @@ const Projects = () => {
     }
   }, [totalItems])
 
-  if (loading) return <ProjectSkeleton />
-
   return (
     <section className="space-y-10">
       <SectionHeader
-        title="Featured Projects"
-        subtitle="Seleksi karya terbaik dalam pengembangan web dan sistem."
+        title="Proyek Pilihan"
+        subtitle="Koleksi implementasi rekayasa perangkat lunak dan arsitektur sistem yang pernah dibangun."
       />
 
       <motion.div

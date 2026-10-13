@@ -2,6 +2,7 @@
 
 Istilah teknis dan definisi komponen domain pada proyek portfolio-app:
 
-- **Sanity CMS**: Headless CMS penyedia konten dinamis.
+- **Content-as-Code**: Pola pengelolaan konten statis berbasis modul TypeScript (`src/data/*.ts`) yang terversi langsung di repositori Git.
 - **SectionWrapper**: Komponen pembungkus kontainer section pada layout halaman.
-- **Mock Data**: Salinan data JSON lokal untuk rendering fallback saat koneksi Sanity offline.
+- **Type Safety**: Jaminan keabsahan tipe data menggunakan antarmuka TypeScript tanpa toleransi tipe any.
+

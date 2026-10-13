@@ -1,15 +1,13 @@
 import type { ComponentType } from 'react'
-import type { Skill } from '@/types/sanity.types'
+import type { SkillData, SkillType } from '@/data'
 
-export type SkillType = 'Frontend' | 'Backend' | 'Database' | 'Other'
+export type { SkillData, SkillType }
 
-export type SkillData = Skill
-
-export type SkillGridProps = {
+export interface SkillGridProps {
   skills: SkillData[]
 }
 
-export type SkillCardProps = {
+export interface SkillCardProps {
   title: string
   type: SkillType
   Icon: ComponentType<{ className?: string }>

@@ -8,16 +8,10 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "format": "prettier . --write",
-    "typegen:extract": "cd studio && npx sanity schema extract",
-    "typegen:generate": "cd studio && npx sanity typegen generate",
-    "typegen": "npm run typegen:extract && npm run typegen:generate",
-    "generate:mock": "npx tsx scripts/generate.sanity.mocks.ts"
+    "format": "prettier . --write"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.8",
-    "@sanity/client": "^7.22.0",
-    "@sanity/image-url": "^1.1.0",
     "@types/react-router-dom": "^5.3.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

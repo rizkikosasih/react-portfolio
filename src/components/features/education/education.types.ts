@@ -1,9 +1,9 @@
-import type { Education } from '@/types/sanity.types'
+import type { EducationData } from '@/data'
 import type { Variants } from 'framer-motion'
 
-export type EducationData = Education
+export type { EducationData }
 
-export type EducationCardProps = {
+export interface EducationCardProps {
   edu: EducationData
   variants: Variants
 }

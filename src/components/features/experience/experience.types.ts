@@ -1,31 +1,30 @@
 import type { LucideIcon } from 'lucide-react'
+import type { ExperienceData } from '@/data'
 
-import type { Experience } from '@/types/sanity.types'
+export type { ExperienceData }
 
-export type ExperienceData = Experience
-
-export type ExperienceItemProps = {
+export interface ExperienceItemProps {
   data: ExperienceData
   isActive: boolean
   onToggle: () => void
 }
 
-export type ExperienceHeaderProps = {
+export interface ExperienceHeaderProps {
   data: ExperienceData
   isActive: boolean
   onToggle: () => void
 }
 
-export type ExperienceBodyProps = {
+export interface ExperienceBodyProps {
   data: ExperienceData
   isActive: boolean
 }
 
-export type ExperienceTechStackProps = {
+export interface ExperienceTechStackProps {
   technologies?: string[]
 }
 
-export type TechMeta = {
+export interface TechMeta {
   icon: LucideIcon
   color: string
 }

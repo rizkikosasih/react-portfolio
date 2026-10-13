@@ -1,3 +1,3 @@
-import type { Contact } from '@/types/sanity.types'
+import type { ContactData } from '@/data'
 
-export type ContactData = Contact
+export type { ContactData }

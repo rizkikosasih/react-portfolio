@@ -1,16 +1,9 @@
 import { motion, type Variants } from 'framer-motion'
-import { useSanity } from '@/hooks/useSanity'
-import { educationQuery } from '@/lib/sanity'
 import { SectionHeader } from '@/components/layout'
-
-import type { EducationData } from './education.types'
+import { educationData } from '@/data'
 import EducationCard from './EducationCard'
-import EducationSkeleton from './EducationSkeleton'
 
 const Education = () => {
-  const { data: education, loading } =
-    useSanity<EducationData[]>(educationQuery)
-
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -28,24 +21,21 @@ const Education = () => {
     },
   }
 
-  if (loading) return <EducationSkeleton />
-
   return (
     <>
       <SectionHeader
-        title="Education"
-        subtitle="Latar belakang akademik dan kualifikasi formal."
+        title="Riwayat Pendidikan"
+        subtitle="Kualifikasi akademik formal dan latar belakang keilmuan informatika."
       />
 
       <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true }} // Performance guard
+        viewport={{ once: true }}
         className="grid grid-cols-1 gap-6 md:grid-cols-2"
       >
-        {/* Optional Chaining pada array utama */}
-        {education?.map((edu, index) => (
+        {educationData.map((edu, index) => (
           <EducationCard
             key={edu._id ?? index}
             edu={edu}
