@@ -2,18 +2,18 @@
 
 ## 1. Deskripsi Produk
 
-Platform portofolio profesional berbasis web responsif untuk menampilkan rekam jejak teknis, kapabilitas rekayasa perangkat lunak, dan seleksi karya proyek. Aplikasi dibangun menggunakan arsitektur Single Page Application (SPA) modern yang mengintegrasikan performa Vite, komponen reaktif React 19, utilitas visual Tailwind CSS v4, dan manajemen konten dinamis Headless Sanity CMS.
+Platform portofolio profesional berbasis web responsif untuk menampilkan rekam jejak teknis, kapabilitas rekayasa perangkat lunak, dan seleksi karya proyek. Aplikasi dibangun menggunakan arsitektur Single Page Application (SPA) modern yang mengintegrasikan performa Vite, komponen reaktif React 19, utilitas visual Tailwind CSS v4, dan manajemen konten terpusat Content-as-Code berbasis TypeScript.
 
 ---
 
 ## 2. Arsitektur Teknologi
 
 - **Core Framework**: React 19, Vite, TypeScript
-- **Headless CMS**: Sanity.io (`@sanity/client`, `@sanity/image-url`)
+- **Content Architecture**: Content-as-Code (`src/data/*.ts`)
 - **Styling & UI Primitives**: Tailwind CSS v4, Radix UI primitives, Lucide React
 - **Motion & Interactions**: Framer Motion
 - **Theme Management**: next-themes (Light / Dark mode berbasis `prefers-color-scheme`)
-- **Data Layer Architecture**: Dual Data Layer (Sanity API pada produksi, local JSON mock pada development)
+- **Asset Storage**: Direktori statis lokal `public/` (`public/images/`, `public/documents/`)
 
 ---
 
@@ -21,7 +21,7 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 
 ### 3.1 Seksi Hero (`#about`)
 - Menampilkan tipografi nama personal ("Rizki Kosasih"), deskripsi peran rekayasa sistem, dan foto profil personal.
-- Aksi ganda (*dual action*): tombol pintas penelusuran proyek ("View Projects") dan tombol unduh resume resmi (*Download CV*) yang merujuk pada berkas PDF di Sanity CDN.
+- Aksi ganda (*dual action*): tombol pintas penelusuran proyek ("Lihat Proyek") dan tombol unduh resume resmi (*Unduh CV*) yang merujuk pada berkas PDF lokal `public/documents/resume.pdf`.
 
 ### 3.2 Seksi Proyek (`#projects`)
 - Galeri proyek berbasis *horizontal snap-scrolling* dengan dukungan interaksi geser kursor (*mouse drag-to-scroll*) dan gestur sentuh *mobile*.
@@ -44,31 +44,31 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 
 ---
 
-## 4. Spesifikasi Kontrak Data CMS (Sanity Schemas)
+## 4. Spesifikasi Kontrak Data (Content-as-Code Schemas)
 
-### 4.1 Dokumen `hero`
+### 4.1 Modul `hero.data.ts`
 - `name` (string): Nama lengkap profesional.
 - `bio` (text): Ringkasan spesialisasi teknis.
-- `mainImage` (image): Aset foto profil personal.
-- `resume` (file): Berkas CV berformat PDF.
+- `image` (string): Path berkas foto profil lokal.
+- `resume` (string): Path berkas CV lokal berformat PDF.
 
-### 4.2 Dokumen `project`
+### 4.2 Modul `projects.data.ts`
 - `title` (string): Nama proyek.
 - `description` (text): Penjelasan teknis cakupan proyek.
-- `image` (image): Tangkapan layar antarmuka atau thumbnail proyek.
+- `image` (string): Path tangkapan layar antarmuka atau thumbnail proyek.
 - `primaryStack` (string): Label kategori tumpukan teknologi dominan.
 - `tags` (array of string): Daftar teknologi spesifik yang digunakan.
 - `github` (url): Tautan repositori kode sumber.
 - `demo` (url): Tautan rilis produksi aplikasi.
 - `order` (number): Urutan penampilan pada katalog.
 
-### 4.3 Dokumen `skill`
+### 4.3 Modul `skills.data.ts`
 - `title` (string): Nama teknologi atau alat rekayasa.
 - `type` (string): Kategori keahlian (`Frontend`, `Backend`, `Database`, `Other`).
 - `icon` (string): Pengidentifikasi ikon Lucide.
 - `order` (object): Urutan prioritas render pada resolusi desktop dan mobile.
 
-### 4.4 Dokumen `experience`
+### 4.4 Modul `experience.data.ts`
 - `company` (string): Nama organisasi atau institusi kerja.
 - `role` (string): Jabatan atau peran teknis.
 - `date` (string): Periode kerja.
@@ -76,14 +76,14 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 - `technologies` (array of string): Daftar teknologi relevan.
 - `order` (number): Urutan kronologis riwayat karir.
 
-### 4.5 Dokumen `education`
+### 4.5 Modul `education.data.ts`
 - `school` (string): Nama institusi pendidikan.
 - `major` (string): Program studi atau jurusan akademis.
 - `period` (string): Periode masa pendidikan.
 - `description` (text): Ringkasan catatan akademis.
 - `order` (number): Urutan kronologis jenjang pendidikan.
 
-### 4.6 Dokumen `contact`
+### 4.6 Modul `contact.data.ts`
 - `email` (string): Alamat surel aktif.
 - `linkedin` (url): Tautan profil profesional LinkedIn.
 - `github` (url): Tautan akun repositori GitHub.
@@ -95,4 +95,5 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 
 - **Aksesibilitas & Tipografi**: Skala tipografi modular berbasis Geist/Inter dengan rasio kontras warna memenuhi standar WCAG AA/AAA. Target sentuh pada perangkat seluler berukuran minimum 44x44 piksel.
 - **Kinerja Animasi**: Seluruh transisi Framer Motion dibatasi pada properti GPU-accelerated (`transform` dan `opacity`), dilengkapi `viewport={{ once: true }}` dan kepatuhan terhadap `prefers-reduced-motion`.
-- **Ketahanan Jaringan**: Mengonsumsi dataset statis lokal pada mode pengujian development guna mencegah *rate limiting* dan menghemat kuota transmisi Sanity Cloud API.
+- **Ketahanan Jaringan**: Mengonsumsi dataset statis lokal secara sinkron sehingga tidak bergantung pada konektivitas jaringan atau ketersediaan endpoint pihak ketiga.
+

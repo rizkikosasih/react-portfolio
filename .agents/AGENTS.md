@@ -4,12 +4,11 @@ Panduan teknis dan operasional untuk pengembangan pada repositori portfolio-app 
 
 ---
 
-## 1. Kontrak Dual Data Layer (Sanity CMS vs Local Mock)
+## 1. Kontrak Arsitektur Data (Content-as-Code)
 
-- Mode development (`npm run dev`) mengonsumsi data lokal via `import.meta.env.DEV = true` dari direktori `src/mocks/*.mock.json`.
-- Mode production (`npm run build`) mengonsumsi data langsung dari endpoint Sanity Cloud API melalui custom hook `useSanity`.
-- Dilarang menyematkan data tiruan secara langsung di dalam berkas komponen antarmuka. Seluruh data tiruan wajib didefinisikan pada berkas JSON di `src/mocks/` dan dimuat melalui `src/lib/sanity/mock.ts`.
-- Setiap penambahan atau modifikasi query GROQ pada `src/lib/sanity/queries.ts` wajib diiringi pembaruan berkas skrip `scripts/generate.sanity.mocks.ts` dan pembaruan struktur berkas mock terkait.
+- Seluruh data konten dikelola secara terpusat melalui modul TypeScript statis di direktori `src/data/` (`hero.data.ts`, `projects.data.ts`, `skills.data.ts`, `experience.data.ts`, `education.data.ts`, `contact.data.ts`).
+- Komponen mengonsumsi data secara langsung dan sinkron tanpa pemanggilan asynchronous atau layer mock terpisah.
+- Aset biner statis (gambar proyek, foto profil, dokumen resume) disimpan secara lokal pada direktori `public/` (`public/images/`, `public/documents/`).
 
 ---
 
@@ -24,7 +23,7 @@ Panduan teknis dan operasional untuk pengembangan pada repositori portfolio-app 
   - Dilarang menggunakan tipe `any`.
   - Dilarang memaksakan type casting `as unknown as T`.
   - Mengutamakan `interface` dibanding `type` alias untuk pendefinisian props komponen dan bentuk objek.
-  - Tipe data respon Sanity wajib merujuk pada skema tergenerasi di `src/types/sanity.types.ts`.
+  - Tipe data konten didefinisikan secara eksplisit di modul data `src/data/` dan diekspor ke komponen terkait.
 
 ---
 
@@ -50,7 +49,7 @@ Panduan teknis dan operasional untuk pengembangan pada repositori portfolio-app 
 - Dilarang menganimasikan properti ukuran (`height`, `width`) atau spasi (`margin`, `padding`) yang memicu kalkulasi ulang tata letak (*layout reflow*).
 - Setiap komponen animasi berbasis scroll wajib menyertakan properti `viewport={{ once: true }}` guna mencegah eksekusi animasi berulang saat pengguna membaca konten.
 - Wajib mematuhi preferensi sistem pengguna melalui media query `prefers-reduced-motion`.
-- Penanganan gambar jarak jauh Sanity wajib memanfaatkan helper `urlFor` dengan transformasi format ke WebP serta pembatasan resolusi sesuai kebutuhan kontainer render.
+- Penanganan aset gambar statis wajib mengoptimalkan path lokal serta pembatasan rasio aspek kontainer render.
 
 ---
 

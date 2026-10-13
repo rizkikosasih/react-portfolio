@@ -1,15 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { useSanity } from '@/hooks'
-import { experienceQuery } from '@/lib/sanity'
+import { experienceData } from '@/data'
 import { SectionHeader } from '@/components/layout'
 
-import type { ExperienceData } from './experience.types'
 import { ExperienceItem } from './ExperienceItem'
-import ExperienceSkeleton from './ExperienceSkeleton'
 
 const Experience = () => {
-  const { data, loading } = useSanity<ExperienceData[]>(experienceQuery)
+  const data = experienceData
 
   const [activeId, setActiveId] = useState<string | null>(null)
   const itemRefs = useRef<Record<string, HTMLDivElement | null>>({})
@@ -39,18 +36,16 @@ const Experience = () => {
     })
   }
 
-  if (loading) return <ExperienceSkeleton />
-
   return (
     <>
       <SectionHeader
-        title="Work Experience"
-        subtitle="Perjalanan saya sebagai developer"
+        title="Pengalaman Kerja"
+        subtitle="Rekam jejak karier profesional, tanggung jawab teknis, dan kontribusi arsitektur sistem."
       />
       <div className="relative space-y-4">
         <div className="bg-border/40 absolute top-0 left-6 hidden h-full w-px md:block" />
 
-        {data?.map((exp, index) => (
+        {data.map((exp, index) => (
           <motion.div
             key={exp._id}
             ref={(el) => {

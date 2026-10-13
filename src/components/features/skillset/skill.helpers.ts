@@ -1,9 +1,5 @@
 import type { SkillType } from './skill.types'
 
-/* -----------------------------
- * PRIORITY / DOMAIN LOGIC
- * ----------------------------- */
-
 export const isPrioritySkill = (title: string) => {
   const priority = [
     'Laravel',
@@ -30,10 +26,6 @@ export const getSkillPriority = (type: SkillType, title?: string): number => {
   return base[type]
 }
 
-/* -----------------------------
- * LAYOUT LOGIC (GRID)
- * ----------------------------- */
-
 export const getSkillSpan = (type: SkillType, title?: string): string => {
   if (title === 'Laravel') return 'col-span-2 row-span-2'
   if (type === 'Backend') return 'col-span-2 row-span-1'
@@ -42,10 +34,6 @@ export const getSkillSpan = (type: SkillType, title?: string): string => {
 
   return 'col-span-1 row-span-1'
 }
-
-/* -----------------------------
- * PRESENTATION (UI MAPPING)
- * ----------------------------- */
 
 export const getSkillColor = (title: string): string => {
   const t = title.toLowerCase()

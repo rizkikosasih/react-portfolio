@@ -28,7 +28,7 @@ const HeroContent = ({ name, bio, resumeUrl }: HeroContentProps) => {
             className="group shadow-primary/20 rounded-full px-8 shadow-xl transition-transform active:scale-95"
           >
             <a href="#projects" className="inline-flex items-center">
-              Lihat Projects
+              Lihat Proyek
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </Button>
@@ -47,7 +47,7 @@ const HeroContent = ({ name, bio, resumeUrl }: HeroContentProps) => {
                 className="inline-flex items-center"
               >
                 <Download className="mr-2 h-4 w-4" />
-                Download CV
+                Unduh CV
               </a>
             </Button>
           )}

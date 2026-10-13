@@ -23,3 +23,10 @@
 - **Konteks**: Kesiapan portofolio untuk dipublikasikan secara penuh dengan identitas profesional asli.
 - **Keputusan**: Memulihkan query Sanity, tombol unduh CV, dan foto profil pada Hero; mengembalikan konsumsi data asli pada Projects; mengaktifkan kembali seksi Experience, Education, dan Contact pada HomeLayout; memulihkan navigasi Navbar dan metadata SEO; memperbarui banner og-image; serta mengonsolidasikan blueprint ke dalam PRD.md.
 - **Konsekuensi**: Seluruh identitas profesional Rizki Kosasih kembali tampil utuh di lingkungan development maupun produksi.
+
+## ADR-005: Migrasi Menuju Arsitektur Content-as-Code dan Penghapusan Sanity CMS
+- **Status**: Diterima
+- **Konteks**: Kompleksitas overhead Sanity CMS (skema studio terpisah, dual layer mock vs live API, dependensi pihak ketiga, latensi fetch) tidak sebanding dengan kebutuhan pembaruan portofolio personal.
+- **Keputusan**: Menghapus total integrasi Sanity CMS dan memigrasikan seluruh struktur data ke modul statis terpusat bertipe data TypeScript (`src/data/*.ts`) serta memindahkan aset media biner ke direktori `public/`.
+- **Konsekuensi**: Kode antarmuka menjadi sepenuhnya sinkron, menghilangkan kebergantungan runtime API pihak ketiga, mempercepat build dan render time, serta menyederhanakan pemeliharaan konten langsung via Git.
+

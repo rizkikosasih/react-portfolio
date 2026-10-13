@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import SkillCard from './SkillCard'
-import type { SkillGridProps } from './skill.types'
+import type { SkillGridProps, SkillType } from './skill.types'
 import { getIconComponent } from '@/utils'
 import { getSkillSpan, getSkillColor, isPrioritySkill } from './skill.helpers'
 import { useState } from 'react'
@@ -16,13 +16,12 @@ const SkillGrid = ({ skills }: SkillGridProps) => {
 
   return (
     <>
-      {/* DESKTOP */}
       <div className="hidden grid-cols-6 gap-6 md:grid">
         {desktopSorted.map((skill, index) => {
           const Icon = getIconComponent(skill.icon ?? '')
           const colorClass = getSkillColor(skill.title ?? '')
           const priority = isPrioritySkill(skill.title ?? '')
-          const type = skill.type ?? 'Other'
+          const type: SkillType = skill.type ?? 'Other'
           const title = skill.title ?? ''
 
           return (
@@ -56,7 +55,6 @@ const SkillGrid = ({ skills }: SkillGridProps) => {
         })}
       </div>
 
-      {/* MOBILE */}
       <div className="grid grid-cols-2 gap-3 md:hidden">
         {mobileSorted.map((skill, index) => {
           const Icon = getIconComponent(skill.icon ?? '')

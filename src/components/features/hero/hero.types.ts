@@ -1,18 +1,18 @@
-import type { Hero } from '@/types/sanity.types'
+import type { HeroData } from '@/data'
 
-export type HeroImageProps = {
+export interface HeroImageProps {
   src: string
   alt: string
 }
 
-export type HeroContentProps = {
+export interface HeroContentProps {
   name: string
   bio: string
   resumeUrl?: string | null
 }
 
-export type HeroData = Hero
+export type { HeroData }
 
-export type HeroBlobProps = {
+export interface HeroBlobProps {
   className: string
 }

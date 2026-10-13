@@ -16,12 +16,12 @@ const Navbar = () => {
   }, [])
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Skills', href: '#skillset' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Education', href: '#education' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Tentang', href: '#about' },
+    { name: 'Proyek', href: '#projects' },
+    { name: 'Keahlian', href: '#skillset' },
+    { name: 'Pengalaman', href: '#experience' },
+    { name: 'Pendidikan', href: '#education' },
+    { name: 'Kontak', href: '#contact' },
   ]
 
   return (

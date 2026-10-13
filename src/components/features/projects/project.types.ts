@@ -1,27 +1,25 @@
-import type { Project } from '@/types/sanity.types'
 import type { Variants } from 'framer-motion'
+import type { ProjectData } from '@/data'
 
-export type ProjectData = Omit<Project, 'image'> & {
-  image?: Project['image'] | string
-}
+export type { ProjectData }
 
-export type ProjectCardProps = {
+export interface ProjectCardProps {
   project: ProjectData
   variants: Variants
 }
 
-export type ProjectImageProps = {
-  image: ProjectData['image']
-  title: ProjectData['title']
-  github: ProjectData['github']
-  demo: ProjectData['demo']
+export interface ProjectImageProps {
+  image?: string
+  title?: string
+  github?: string
+  demo?: string
 }
 
-export type ProjectTagProps = {
-  tags: ProjectData['tags']
+export interface ProjectTagProps {
+  tags?: string[]
 }
 
-export type ProjectIndicatorProps = {
+export interface ProjectIndicatorProps {
   total: number
   activeIndex: number
 }
