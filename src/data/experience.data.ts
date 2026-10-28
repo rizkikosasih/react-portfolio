@@ -15,7 +15,7 @@ export const experienceData: ExperienceData[] = [
     role: 'Backend / Full-Stack Developer',
     date: 'Juni 2026 - Sekarang',
     description:
-      'Memegang tanggung jawab rekayasa perangkat lunak secara menyeluruh (full-stack end-to-end) di software house penyedia solusi digital untuk membangun produk dan sistem klien enterprise.\n\nMerancang dan membangun arsitektur RESTful API transaksi tinggi menggunakan NestJS dan Laravel dengan validasi skema ketat (DTO/Form Request), autentikasi terproteksi, serta pemisahan lapisan domain bisnis terstruktur.\n\nMelakukan pemodelan basis data relasional (PostgreSQL & MySQL), perancangan skema multi-entitas, optimasi indeks kueri, serta integrasi antarmuka web modern berbasis TypeScript dan Tailwind CSS.',
+      'Mengembangkan aplikasi web dan REST API untuk kebutuhan klien enterprise di software house.\n\nMembangun layanan backend menggunakan NestJS dan Laravel dengan validasi DTO, autentikasi terproteksi, dan struktur domain modular.\n\nMerancang skema basis data PostgreSQL dan MySQL, membuat indeks kueri, serta mengintegrasikan antarmuka web berbasis TypeScript dan Tailwind CSS.',
     technologies: [
       'NestJS',
       'TypeScript',
@@ -35,7 +35,7 @@ export const experienceData: ExperienceData[] = [
     role: 'PHP Developer',
     date: 'Mei 2025 - Juli 2025',
     description:
-      'Mengembangkan dan memelihara modul JP Berkala pada aplikasi internal berbasis PHP untuk kebutuhan operasional jaminan pensiun BPJS Ketenagakerjaan.\n\nMembangun layanan middleware Node.js (Express) untuk integrasi dokumen pelaporan operasional (PDF & Excel) menggunakan JSReport Server.\n\nMengimplementasikan unit testing, mengintegrasikan API internal antar-layanan, serta memantau pipeline otomatisasi CI/CD Jenkins dari branch development hingga server DEV dalam siklus kerja Agile/Scrum.',
+      'Mengembangkan dan memelihara modul JP Berkala pada aplikasi operasional jaminan pensiun BPJS Ketenagakerjaan berbasis PHP.\n\nMembangun middleware Node.js Express untuk integrasi dokumen pelaporan PDF dan Excel melalui JSReport Server.\n\nMenulis unit test, mengintegrasikan API internal antar-layanan, dan menjalankan verifikasi pada pipeline CI/CD Jenkins.',
     technologies: [
       'PHP',
       'Jquery',
@@ -52,7 +52,7 @@ export const experienceData: ExperienceData[] = [
     role: 'Web Programmer',
     date: 'Juni 2024 - Desember 2024',
     description:
-      'Mengembangkan modul penanganan perkara tindak pidana umum pada sistem internal DASKRIMTI (Kejaksaan Agung RI) menggunakan framework Yii2 dan basis data PostgreSQL.\n\nMembangun fitur otomatisasi ekspor dokumen administrasi persuratan dan modul impor berkas digital untuk efisiensi kearsipan hukum.\n\nMengembangkan antarmuka fungsional berbasis jQuery dan Bootstrap yang terintegrasi dengan validasi data backend.',
+      'Mengembangkan modul penanganan perkara tindak pidana umum pada sistem DASKRIMTI Kejaksaan Agung RI menggunakan Yii2 dan PostgreSQL.\n\nMembangun fitur ekspor dokumen persuratan dan impor berkas digital untuk kearsipan perkara hukum.\n\nMengintegrasikan antarmuka berbasis jQuery dan Bootstrap dengan validasi data backend.',
     technologies: ['PHP', 'Yii2', 'Bootstrap', 'Jquery', 'PostgreSQL'],
     order: 3,
   },
@@ -62,7 +62,7 @@ export const experienceData: ExperienceData[] = [
     role: 'Backend PHP Programmer',
     date: 'Mei 2021 - April 2024',
     description:
-      'Mengembangkan modul operasional utama e-commerce B2B farmasi, meliputi manajemen katalog produk, penanganan stok inventaris, dan alur pemrosesan pesanan menggunakan PHP dan MySQL.\n\nMembangun integrasi REST API dengan sistem pihak ketiga untuk sinkronisasi data transaksi serta fitur otomatisasi notifikasi email sistem.\n\nMengembangkan fitur pelaporan dinamis (ekspor Excel & CSV) untuk kebutuhan rekonsiliasi data dan analisis operasional tim bisnis.',
+      'Mengembangkan fitur backend e-commerce produk kesehatan dan kecantikan (B2B dan B2C), meliputi pengelolaan katalog produk, stok inventaris, dan alur pemrosesan pesanan menggunakan PHP dan MySQL.\n\nMengintegrasikan REST API pihak ketiga untuk sinkronisasi transaksi dan pengiriman notifikasi email sistem.\n\nMembangun fitur pelaporan ekspor Excel dan CSV untuk rekonsiliasi data operasional.',
     technologies: ['PHP', 'Bootstrap', 'Jquery', 'MySQL'],
     order: 4,
   },

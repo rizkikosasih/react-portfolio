@@ -1,37 +1,11 @@
-import { useSyncExternalStore, useMemo } from 'react'
 import { useTheme } from 'next-themes'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Sun, Moon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-const subscribe = () => () => {}
-const getSnapshot = () => true
-const getServerSnapshot = () => false
-
 export const ThemeToggle = () => {
   const { setTheme, resolvedTheme } = useTheme()
-
-  const isMounted = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot,
-  )
-
-  // Memoize status tema agar lebih efisien
-  const isDark = useMemo(() => resolvedTheme === 'dark', [resolvedTheme])
-
-  if (!isMounted) {
-    return (
-      <Button
-        variant="secondary"
-        size="icon"
-        disabled
-        className="h-8 w-8 rounded-xl opacity-50"
-      >
-        <div className="h-4 w-4" />
-      </Button>
-    )
-  }
+  const isDark = resolvedTheme === 'dark'
 
   return (
     <Button

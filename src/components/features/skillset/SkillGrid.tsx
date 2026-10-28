@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion'
 import SkillCard from './SkillCard'
 import type { SkillGridProps, SkillData } from './skill.types'
-import { getIconComponent } from '@/utils'
-import { SKILL_CLUSTERS, getSkillsByType } from './skill.helpers'
+import { SKILL_CLUSTERS, getSkillIcon } from './skill.helpers'
 
 interface SkillClusterItemProps {
   skill: SkillData
@@ -10,7 +9,7 @@ interface SkillClusterItemProps {
 }
 
 const SkillClusterItem = ({ skill, index }: SkillClusterItemProps) => {
-  const Icon = getIconComponent(skill.icon ?? '')
+  const Icon = getSkillIcon(skill.icon ?? '')
 
   return (
     <motion.div
@@ -28,7 +27,9 @@ const SkillGrid = ({ skills }: SkillGridProps) => {
   return (
     <div className="space-y-8">
       {SKILL_CLUSTERS.map((cluster) => {
-        const clusterSkills = getSkillsByType(skills, cluster.type)
+        const clusterSkills = skills.filter(
+          (skill) => skill.type === cluster.type,
+        )
         if (clusterSkills.length === 0) return null
 
         return (

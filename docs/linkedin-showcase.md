@@ -18,7 +18,7 @@ Gunakan informasi berikut saat menambahkan entri proyek baru di bagian **Project
 - Hubungkan dengan pengalaman kerja relevan atau pilih `Self-Employed`.
 
 ### 3. Project URL
-- Masukkan URL live deployment (contoh: `https://portfolio-rizkikosasih.vercel.app`).
+- Masukkan URL live deployment (contoh: `https://portfolio-rizki-kosasih.vercel.app`).
 
 ### 4. Description (Deskripsi Proyek)
 

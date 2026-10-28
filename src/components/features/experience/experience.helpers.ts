@@ -1,57 +1,40 @@
-import { Code, Database, Server, FileText, Globe } from 'lucide-react'
+import {
+  Code,
+  Database,
+  Server,
+  FileText,
+  Globe,
+  type LucideIcon,
+} from 'lucide-react'
 import type { TechMeta } from './experience.types'
+
+const techIconMap: Record<string, LucideIcon> = {
+  php: Server,
+  'nodejs(expressjs)': Server,
+  yii2: Server,
+  nestjs: Server,
+  laravel: Server,
+  postgresql: Database,
+  mysql: Database,
+  oracledb: Database,
+  jquery: Globe,
+  bootstrap: Globe,
+  tailwind: Globe,
+  tailwindcss: Globe,
+  react: Globe,
+  typescript: Globe,
+  jsreport: FileText,
+}
 
 export const getTechMeta = (tech: string): TechMeta => {
   const key = tech.toLowerCase().replace(/\s/g, '')
-
-  switch (key) {
-    case 'php':
-    case 'nodejs(expressjs)':
-    case 'yii2':
-    case 'nestjs':
-    case 'laravel':
-      return {
-        icon: Server,
-        color: 'text-foreground',
-      }
-
-    case 'postgresql':
-    case 'mysql':
-    case 'oracledb':
-      return {
-        icon: Database,
-        color: 'text-foreground',
-      }
-
-    case 'jquery':
-    case 'bootstrap':
-    case 'tailwind':
-    case 'tailwindcss':
-    case 'react':
-    case 'typescript':
-      return {
-        icon: Globe,
-        color: 'text-foreground',
-      }
-
-    case 'jsreport':
-      return {
-        icon: FileText,
-        color: 'text-foreground',
-      }
-
-    default:
-      return {
-        icon: Code,
-        color: 'text-foreground',
-      }
+  return {
+    icon: techIconMap[key] || Code,
+    color: 'text-foreground',
   }
 }
 
-export const getExperienceSummary = (text: string) => {
+export const getExperienceSummary = (text: string): string => {
   const index = text.indexOf('.')
-
-  if (index === -1) return text
-
-  return text.slice(0, index + 1)
+  return index === -1 ? text : text.slice(0, index + 1)
 }

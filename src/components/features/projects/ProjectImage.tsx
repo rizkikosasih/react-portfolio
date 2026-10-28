@@ -1,8 +1,14 @@
+import { ImageOff } from 'lucide-react'
 import type { ProjectImageProps } from './project.types'
-import ProjectImagePlaceholder from './ProjectImagePlaceholder'
 
 const ProjectImage = ({ image, title }: ProjectImageProps) => {
-  if (!image) return <ProjectImagePlaceholder />
+  if (!image) {
+    return (
+      <div className="bg-secondary/40 border-border/80 flex aspect-[16/10] w-full items-center justify-center border-b">
+        <ImageOff className="text-muted-foreground/30 h-8 w-8" />
+      </div>
+    )
+  }
 
   return (
     <div className="border-border/80 bg-muted/40 relative aspect-[16/10] w-full overflow-hidden border-b">

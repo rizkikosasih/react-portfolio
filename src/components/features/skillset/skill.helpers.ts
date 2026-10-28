@@ -1,4 +1,23 @@
-import type { SkillData, SkillType } from './skill.types'
+import {
+  Atom,
+  Box,
+  Code2,
+  Component,
+  Database,
+  FileCode,
+  FileJson,
+  GitBranch,
+  FolderGit2,
+  Layout,
+  Palette,
+  Server,
+  Terminal,
+  Webhook,
+  Zap,
+  Code,
+  type LucideIcon,
+} from 'lucide-react'
+import type { SkillType } from './skill.types'
 
 export interface SkillClusterConfig {
   id: string
@@ -13,9 +32,25 @@ export const SKILL_CLUSTERS: SkillClusterConfig[] = [
   { id: 'tools', title: 'Alat Bantu Rekayasa', type: 'Other' },
 ]
 
-export const getSkillsByType = (
-  skills: SkillData[],
-  type: SkillType,
-): SkillData[] => {
-  return skills.filter((skill) => skill.type === type)
+export const skillIconMap: Record<string, LucideIcon> = {
+  atom: Atom,
+  box: Box,
+  'code-2': Code2,
+  component: Component,
+  database: Database,
+  elephant: Server,
+  'file-code': FileCode,
+  'file-json': FileJson,
+  'git-branch': GitBranch,
+  github: FolderGit2,
+  layout: Layout,
+  palette: Palette,
+  server: Server,
+  terminal: Terminal,
+  webhook: Webhook,
+  zap: Zap,
+}
+
+export const getSkillIcon = (iconName: string): LucideIcon => {
+  return skillIconMap[iconName] || Code
 }

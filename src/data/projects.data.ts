@@ -13,7 +13,7 @@ export const projectsData: ProjectData[] = [
   {
     title: 'Portofolio Website',
     description:
-      'Aplikasi portofolio web responsif yang dibangun menggunakan React 19, TypeScript, dan Tailwind CSS v4. Mengimplementasikan arsitektur Content-as-Code statis dengan isolasi modul data terpusat dan animasi micro-interaction berbasis Framer Motion.',
+      'Website portofolio personal yang menampilkan proyek rekayasa sistem, pengalaman kerja, dan keahlian teknis. Dibangun menggunakan React 19, TypeScript, dan Tailwind CSS v4.',
     image: '/og-image.svg',
     primaryStack: 'REACT + TYPESCRIPT',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vite'],
@@ -23,7 +23,7 @@ export const projectsData: ProjectData[] = [
   {
     title: 'Task Management API',
     description:
-      'RESTful API untuk pengelolaan tugas dan proyek tim. Dilengkapi autentikasi token berbasis Laravel Sanctum, kontrol akses berbasis peran (RBAC) via Spatie, pelacakan waktu tugas, dan automated testing pipeline GitHub Actions.',
+      'RESTful API untuk manajemen tugas tim dengan autentikasi Laravel Sanctum, otorisasi berbasis peran (RBAC), pelacakan waktu, dan pengujian otomatis via GitHub Actions.',
     image: '/images/projects/task-management.png',
     primaryStack: 'Laravel',
     tags: ['Laravel', 'MySQL', 'Sanctum', 'Spatie Roles', 'Github Actions'],
@@ -33,7 +33,7 @@ export const projectsData: ProjectData[] = [
   {
     title: 'CineGallery',
     description:
-      'Aplikasi katalog dan informasi film berbasis web yang memanfaatkan API TMDB publik. Mengimplementasikan state management client-side menggunakan Zustand, caching data server menggunakan TanStack Query, dan validasi skema runtime menggunakan Zod.',
+      'Aplikasi penjelajah katalog film yang terintegrasi dengan API TMDB publik. Menggunakan TanStack Query untuk caching data server dan Zustand untuk pengelolaan state client.',
     image: '/images/projects/cinegallery.jpg',
     primaryStack: 'REACT TS',
     tags: [
@@ -53,7 +53,7 @@ export const projectsData: ProjectData[] = [
   {
     title: 'CRM Web WhatsApp',
     description:
-      'Aplikasi operasional customer relationship management (CRM) yang terintegrasi dengan WhatsApp Web untuk mengelola pesan pelanggan, riwayat tindak lanjut, dan analitik interaksi tim melalui antarmuka responsif AdminLTE.',
+      'Aplikasi CRM operasional untuk mengelola percakapan pelanggan, riwayat komunikasi, dan alur follow-up tim penjualan melalui integrasi WhatsApp Web.',
     image: '/images/projects/crm-whatsapp.png',
     primaryStack: 'LARAVEL + LIVEWIRE',
     tags: ['Laravel', 'Livewire', 'MySQL', 'AdminLTE', 'Bootstrap', 'Jquery'],
