@@ -2,6 +2,22 @@
 
 Semua perubahan pada proyek portfolio-app dicatat dalam berkas ini.
 
+## [2.4.0] - 2026-10-29
+
+### Diubah
+- Pemetaan ikon keahlian teknis menjadi kamus ikon statis tree-shakeable menggantikan impor dinamis wildcard.
+- Komponen Button dan Badge menggunakan elemen HTML semantik murni menggantikan Radix UI Slot.
+- Pemasangan HomeLayout langsung pada elemen root DOM tanpa router.
+- Seluruh teks profil, ringkasan pengalaman kerja, deskripsi proyek, dan ajakan kontak diselaraskan menggunakan prinsip Humanizer Bahasa Indonesia.
+- Indikator status ketersediaan kerja pada Navbar menjadi "Terbuka untuk Peluang Kerja".
+
+### Dihapus
+- Pustaka perutean `react-router-dom` beserta komponen `src/components/NotFound.tsx`.
+- Dependensi `radix-ui`, `dotenv`, dan `eslint-plugin-prettier` dari konfigurasi proyek.
+- Berkas konfigurasi Tailwind v3 `tailwind.config.js` dan sprite template `public/icons.svg`.
+- Berkas utilitas dinamis `src/utils/icon.ts`, `src/utils/string.ts`, dan wrapper `src/components/theme-provider.tsx`.
+- Berkas placeholder `src/components/features/projects/ProjectImagePlaceholder.tsx`.
+
 ## [2.3.0] - 2026-10-13
 
 ### Ditambahkan

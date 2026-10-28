@@ -90,13 +90,13 @@ const Contact = () => {
       className="border-border bg-card/60 rounded-2xl border p-8 text-center shadow-xs sm:p-12 md:p-16"
     >
       <h2 className="text-foreground mb-3 text-3xl font-extrabold tracking-tighter sm:text-4xl">
-        Mari Bekerja Sama
+        Hubungi Saya
       </h2>
 
       <p className="text-muted-foreground mx-auto mb-8 max-w-xl text-sm leading-relaxed font-normal sm:text-base">
-        Tertarik bekerja sama, memiliki peluang kerja baru, atau sekadar ingin
-        berdiskusi seputar pengembangan backend dan web? Silakan hubungi saya
-        melalui kontak di bawah.
+        Terbuka untuk diskusi teknis seputar arsitektur backend, peluang kerja
+        rekayasa sistem, maupun kolaborasi proyek. Silakan hubungi melalui kanal
+        berikut.
       </p>
 
       <div className="mb-10 flex justify-center">

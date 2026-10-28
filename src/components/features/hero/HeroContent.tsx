@@ -31,32 +31,25 @@ const HeroContent = ({ name, bio, resumeUrl }: HeroContentProps) => {
 
         <div className="relative z-20 mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
           <Button
-            asChild
+            href="#projects"
             size="lg"
-            className="group rounded-full px-8 shadow-sm transition-transform duration-150 hover:-translate-y-0.5 active:scale-95"
+            className="group inline-flex items-center rounded-full px-8 shadow-sm transition-transform duration-150 hover:-translate-y-0.5 active:scale-95"
           >
-            <a href="#projects" className="inline-flex items-center">
-              Lihat Proyek
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
-            </a>
+            Lihat Proyek
+            <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
           </Button>
 
           {resumeUrl && (
             <Button
-              asChild
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               variant="outline"
               size="lg"
-              className="group border-border bg-card text-foreground hover:bg-muted/70 rounded-full border px-8 shadow-xs transition-all duration-150 hover:-translate-y-0.5 active:scale-95"
+              className="group border-border bg-card text-foreground hover:bg-muted/70 inline-flex items-center rounded-full border px-8 shadow-xs transition-all duration-150 hover:-translate-y-0.5 active:scale-95"
             >
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center"
-              >
-                <Download className="mr-2 h-4 w-4" />
-                Unduh CV
-              </a>
+              <Download className="mr-2 h-4 w-4" />
+              Unduh CV
             </Button>
           )}
         </div>

@@ -10,7 +10,7 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 
 - **Core Framework**: React 19, Vite, TypeScript
 - **Content Architecture**: Content-as-Code (`src/data/*.ts`)
-- **Styling & UI Primitives**: Tailwind CSS v4, Radix UI primitives, Lucide React
+- **Styling & UI Primitives**: Tailwind CSS v4, Lucide React (pemetaan statis tree-shakeable)
 - **Motion & Interactions**: Framer Motion
 - **Theme Management**: next-themes (Light / Dark mode berbasis `prefers-color-scheme`)
 - **Asset Storage**: Direktori statis lokal `public/` (`public/images/`, `public/documents/`)

@@ -36,3 +36,9 @@
 - **Keputusan**: Mengeliminasi token `--primary-glow`, menyesuaikan token OKLCH ke rasio kontras WCAG AAA (*outdoor sunlight legibility*), merestrukturisasi Bento Grid ke empat klaster domain fungsional simetris, mengganti animasi dimensi Framer Motion menjadi ekspansi CSS Grid dan GPU `scaleX` bebas reflow, menyajikan frame foto presisi dan thumbnail 16:10 bersih, serta melengkapi affordance navigasi drag-to-scroll dan tombol salin surel.
 - **Konsekuensi**: Estetika visual beralih menjadi profesional terstruktur (*human-crafted*), keterbacaan tetap terjaga di bawah sinar matahari langsung, frame rate interaksi stabil pada thread komposit GPU, dan tata letak seimbang di seluruh resolusi layar.
 
+## ADR-007: Eliminasi Over-Engineering Navigasi, Tree-Shaking Ikon Statis, dan Humanisasi Teks
+- **Status**: Diterima
+- **Konteks**: Audit Ponytail mengidentifikasi pembengkakan bundle produksi hingga 1.105 kB akibat impor wildcard seluruh pustaka Lucide icons, pemakaian React Router v7 pada portofolio halaman tunggal, dependensi Radix UI yang hanya membungkus elemen link, serta copywriting antarmuka yang sarat jargon korporat buatan AI.
+- **Keputusan**: Mengganti impor ikon dinamis dengan kamus ikon statis tree-shakeable, menghapus dependensi `react-router-dom` dan me-mount layout langsung di elemen root, mengganti Radix Slot dengan elemen semantik HTML pada Button dan Badge, menghapus berkas konfigurasi usang (`tailwind.config.js` dan `public/icons.svg`), serta menulis ulang seluruh narasi profil, proyek, dan pengalaman menggunakan prinsip Humanizer Bahasa Indonesia.
+- **Konsekuensi**: Ukuran bundle JavaScript produksi menyusut drastis dari 1.105 kB ke <200 kB, dependensi berkurang sebanyak 5 paket, struktur kode menjadi ringkas dan mudah dipelihara, serta gaya bahasa antarmuka terdengar alami dan profesional.
+

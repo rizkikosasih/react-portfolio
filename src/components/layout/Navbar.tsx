@@ -42,7 +42,7 @@ const Navbar = () => {
           </span>
           <span className="border-border bg-muted/60 text-muted-foreground hidden items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold sm:inline-flex">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-            Tersedia untuk Rekayasa Sistem
+            Terbuka untuk Peluang Kerja
           </span>
         </a>
 
