@@ -7,6 +7,7 @@ export interface HeroImageProps {
 
 export interface HeroContentProps {
   name: string
+  role: string
   bio: string
   resumeUrl?: string | null
 }

@@ -9,7 +9,7 @@ Portfolio: [https://portfolio-rizki-kosasih.vercel.app](https://portfolio-rizki-
 
 ## Profil
 
-Software engineer dengan pengalaman kerja lebih dari 4 tahun dalam pengembangan RESTful API, pemrosesan transaksi basis data, dan aplikasi web enterprise. Berfokus pada arsitektur backend menggunakan NestJS, Laravel, dan PostgreSQL, serta pemanfaatan kontainer Docker untuk standarisasi lingkungan produksi.
+Backend Developer dengan pengalaman lebih dari 4 tahun membangun RESTful API, sistem transaksi basis data, dan aplikasi web enterprise. Menangani perancangan layanan server dan skema data menggunakan NestJS, Laravel, PostgreSQL, dan container Docker.
 
 ---
 

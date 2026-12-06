@@ -4,7 +4,7 @@ import { Button } from '@/components/ui'
 import type { HeroContentProps } from './hero.types'
 import { HeroMetrics } from './HeroMetrics'
 
-const HeroContent = ({ name, bio, resumeUrl }: HeroContentProps) => {
+const HeroContent = ({ name, role, bio, resumeUrl }: HeroContentProps) => {
   return (
     <div className="flex-1 text-center lg:text-left">
       <motion.div
@@ -14,7 +14,7 @@ const HeroContent = ({ name, bio, resumeUrl }: HeroContentProps) => {
       >
         <div className="mb-4 inline-flex flex-wrap items-center justify-center gap-2 lg:justify-start">
           <span className="border-border bg-muted/80 text-foreground rounded-full border px-3 py-1 text-xs font-semibold">
-            Backend & Full-Stack Engineer
+            {role}
           </span>
           <span className="border-border/80 bg-accent text-foreground rounded-full border px-3 py-1 text-xs font-semibold">
             4+ Tahun Pengalaman Enterprise

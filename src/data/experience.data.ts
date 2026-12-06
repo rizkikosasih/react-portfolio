@@ -12,7 +12,7 @@ export const experienceData: ExperienceData[] = [
   {
     _id: 'semesta-mahadata',
     company: 'PT Semesta Mahadata Indonesia',
-    role: 'Backend / Full-Stack Developer',
+    role: 'Backend Developer',
     date: 'Juni 2026 - Sekarang',
     description:
       'Mengembangkan aplikasi web dan REST API untuk kebutuhan klien enterprise di software house.\n\nMembangun layanan backend menggunakan NestJS dan Laravel dengan validasi DTO, autentikasi terproteksi, dan struktur domain modular.\n\nMerancang skema basis data PostgreSQL dan MySQL, membuat indeks kueri, serta mengintegrasikan antarmuka web berbasis TypeScript dan Tailwind CSS.',

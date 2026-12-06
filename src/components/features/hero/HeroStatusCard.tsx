@@ -1,4 +1,5 @@
 import { Terminal } from 'lucide-react'
+import { experienceData } from '@/data'
 
 const coreTechs: string[] = [
   'NestJS',
@@ -9,6 +10,13 @@ const coreTechs: string[] = [
 ]
 
 export const HeroStatusCard = () => {
+  const activeExperience =
+    experienceData.find((item) => item.order === 1) ?? experienceData[0]
+
+  if (!activeExperience) {
+    return null
+  }
+
   return (
     <div className="border-border bg-card/95 mx-auto mt-6 w-full max-w-sm rounded-2xl border p-4 text-left shadow-xs">
       <div className="border-border/70 flex items-center justify-between border-b pb-3">
@@ -25,10 +33,10 @@ export const HeroStatusCard = () => {
 
       <div className="mt-3">
         <div className="text-foreground text-sm font-extrabold tracking-tight">
-          Backend / Full-Stack Engineer
+          {activeExperience.role}
         </div>
         <div className="text-muted-foreground mt-0.5 text-xs font-medium">
-          PT Semesta Mahadata Indonesia
+          {activeExperience.company}
         </div>
       </div>
 
