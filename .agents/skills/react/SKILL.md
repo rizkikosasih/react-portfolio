@@ -1,20 +1,20 @@
 ---
 name: react
-description: Standar arsitektur komponen React 19, custom hooks, optimasi performa render, dan integrasi Framer Motion pada Vite SPA. Gunakan saat membuat, meninjau, atau menyunting komponen React.
+description: Standar arsitektur komponen React 19, custom hooks, konsumsi data Content-as-Code, efisiensi render, dan integrasi Framer Motion pada Vite SPA. Gunakan saat membuat, meninjau, atau menyunting komponen React.
 ---
 
 # React Best Practices & Architecture Guide
 
-Panduan pengembangan komponen dan penulisan kode React untuk aplikasi Single Page Application (SPA).
+Panduan pengembangan komponen dan penulisan kode React untuk aplikasi Single Page Application (SPA) berbasis Content-as-Code.
 
 ---
 
 ## 1. Arsitektur Komponen & Dekomposisi Modular
 
 - Pisahkan tanggung jawab komponen secara eksplisit (*Single Responsibility Principle*).
-- Komponen kontainer bertugas mengelola siklus data (*data fetching* / state), sedangkan sub-komponen bertugas menyajikan antarmuka visual.
+- Komponen fitur mengonsumsi data statis secara sinkron dari modul `@/data`, sedangkan sub-komponen penyaji bertugas menampilkan antarmuka visual melalui props eksplisit.
 - Batasi panjang fungsi render komponen maksimal 20-30 baris eksekusi.
-- Ekstraksi logika kompleks atau kalkulasi data berat ke dalam custom hook mandiri.
+- Ekstraksi logika kompleks atau kalkulasi state ke dalam custom hook mandiri.
 
 Pemisahan komponen penyaji:
 
@@ -27,9 +27,9 @@ interface ProjectCardProps {
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
-    <article className="rounded-2xl border p-6 bg-card">
+    <article className="bg-card rounded-2xl border p-6">
       <h3 className="text-xl font-bold">{project.title}</h3>
-      <p className="text-sm text-muted-foreground mt-2">
+      <p className="text-muted-foreground mt-2 text-sm">
         {project.description}
       </p>
     </article>
@@ -77,32 +77,56 @@ export const useScrollSync = () => {
 
 ---
 
-## 3. Eliminasi Waterfalls & Pengambilan Data
+## 3. Konsumsi Data Sinkron (Content-as-Code) & Tree-Shaking Aset
 
-- Hindari pemanggilan asinkron beruntun (*sequential awaits*) yang tidak saling bergantung.
-- Gunakan `Promise.all` untuk operasi paralel.
-- Dalam arsitektur SPA Vite, integrasikan pengambilan data melalui custom hook isolatif seperti `useSanity`.
-- Hindari *inline fetch* langsung di dalam fungsi komponen tanpa enkapsulasi hook.
+- Seluruh dataset konten dikelola terpusat di `@/data` (`heroData`, `projectsData`, `skillsData`, `experienceData`, `educationData`, `contactData`).
+- Dilarang meng-hardcode nama, jabatan, bio, atau entri pengalaman kerja di JSX apabila data sudah tersedia di `@/data`.
+- Tangani akses elemen array dengan *null-guard* eksplisit tanpa non-null assertion `!` atau tipe `any`.
+- Gunakan peta kamus ikon statis (`Record<string, LucideIcon>`) agar bundler dapat melakukan tree-shaking; dilarang mengimpor wildcard seluruh pustaka ikon.
+- Gunakan elemen HTML semantik murni pada komponen atomik (`Button`, `Badge`) tanpa wrapper slot pihak ketiga yang tidak terpakai.
 
-Pola pengambilan data paralel:
+Pola konsumsi data sinkron dengan null-guard:
 
-```ts
-export const fetchInitialData = async () => {
-  const [hero, projects] = await Promise.all([
-    client.fetch(heroQuery),
-    client.fetch(projectQuery)
-  ])
-  return { hero, projects }
+```tsx
+import { experienceData } from '@/data'
+
+export const ActiveRoleSummary = () => {
+  const activeExperience =
+    experienceData.find((item) => item.order === 1) ?? experienceData[0]
+
+  if (!activeExperience) {
+    return null
+  }
+
+  return (
+    <div>
+      <div>{activeExperience.role}</div>
+      <div>{activeExperience.company}</div>
+    </div>
+  )
+}
+```
+
+Pola kamus ikon statis tree-shakeable:
+
+```tsx
+import { Database, Server, Terminal, type LucideIcon } from 'lucide-react'
+
+const iconMap: Record<string, LucideIcon> = {
+  database: Database,
+  server: Server,
+  terminal: Terminal,
 }
 ```
 
 ---
 
-## 4. Disiplin Animasi Framer Motion
+## 4. Disiplin Animasi Framer Motion & CSS
 
-- Batasi animasi pada properti akselerasi perangkat keras: `transform` (`x`, `y`, `scale`, `rotate`) dan `opacity`.
+- Batasi animasi pada properti akselerasi perangkat keras: `transform` (`x`, `y`, `scale`, `scaleX`, `rotate`) dan `opacity`.
 - Dilarang menganimasikan `height`, `width`, `top`, `left`, `margin`, atau `padding` karena memicu kalkulasi ulang tata letak dokumen (*reflow*).
-- Gunakan `viewport={{ once: true }}` pada komponen yang diamati saat masuk viewport.
+- Gunakan transisi CSS Grid (`grid-template-rows`) untuk ekspansi accordion bebas reflow dan properti `scaleX` untuk indikator progres galeri.
+- Gunakan `viewport={{ once: true }}` pada komponen yang diamati saat masuk viewport serta patuhi preferensi `prefers-reduced-motion`.
 - Pastikan interaktivitas klik pada elemen turunan tidak terhambat saat operasi drag berlangsung melalui penanganan `onClickCapture`.
 
 Pola penanganan interaksi klik saat drag:

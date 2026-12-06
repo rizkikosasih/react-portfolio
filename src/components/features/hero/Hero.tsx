@@ -12,6 +12,7 @@ const Hero = () => {
           <div className="w-full lg:w-1/2">
             <HeroContent
               name={heroData.name}
+              role={heroData.role}
               bio={heroData.bio}
               resumeUrl={heroData.resumeUrl}
             />

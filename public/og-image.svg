@@ -64,7 +64,7 @@
     <text x="45" y="195" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="54" font-weight="800" fill="url(#textGrad)" letter-spacing="-1">Rizki Kosasih</text>
 
     <!-- Subtitle -->
-    <text x="45" y="245" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="400" fill="#a1a1aa">Full-Stack &amp; Scalable Backend Engineer</text>
+    <text x="45" y="245" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="400" fill="#a1a1aa">Backend Developer</text>
 
     <!-- Tech Stack Badges -->
     <g transform="translate(45, 305)">

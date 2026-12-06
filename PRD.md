@@ -20,7 +20,7 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 ## 3. Spesifikasi Fungsional Antarmuka (The Scrolling Story)
 
 ### 3.1 Seksi Hero (`#about`)
-- Menampilkan tipografi nama personal ("Rizki Kosasih"), deskripsi peran rekayasa sistem, dan foto profil personal.
+- Menampilkan tipografi nama personal ("Rizki Kosasih"), badge peran (`heroData.role`), ringkasan profil (`heroData.bio`), foto profil personal, serta kartu posisi aktif yang mengonsumsi data dari `experience.data.ts`.
 - Aksi ganda (*dual action*): tombol pintas penelusuran proyek ("Lihat Proyek") dan tombol unduh resume resmi (*Unduh CV*) yang merujuk pada berkas PDF lokal `public/documents/resume.pdf`.
 
 ### 3.2 Seksi Proyek (`#projects`)
@@ -48,9 +48,10 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 
 ### 4.1 Modul `hero.data.ts`
 - `name` (string): Nama lengkap profesional.
+- `role` (string): Label jabatan atau spesialisasi profesional utama.
 - `bio` (text): Ringkasan spesialisasi teknis.
 - `image` (string): Path berkas foto profil lokal.
-- `resume` (string): Path berkas CV lokal berformat PDF.
+- `resumeUrl` (string): Path berkas CV lokal berformat PDF.
 
 ### 4.2 Modul `projects.data.ts`
 - `title` (string): Nama proyek.

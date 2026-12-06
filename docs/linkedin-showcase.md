@@ -12,7 +12,7 @@ Gunakan informasi berikut saat menambahkan entri proyek baru di bagian **Project
 - **Pilihan 1 (Fokus Kapabilitas Teknis & Arsitektur - Direkomendasikan)**:
   `Personal Portfolio: Content-as-Code Architecture (React 19, TypeScript & Tailwind CSS v4)`
 - **Pilihan 2 (Fokus Peran Profesional)**:
-  `Backend & Full-Stack Engineer Portfolio Showcase (React 19, Vite & TypeScript)`
+  `Backend Developer Portfolio Showcase (React 19, Vite & TypeScript)`
 
 ### 2. Associated With
 - Hubungkan dengan pengalaman kerja relevan atau pilih `Self-Employed`.
@@ -24,7 +24,7 @@ Gunakan informasi berikut saat menambahkan entri proyek baru di bagian **Project
 
 #### Versi Bahasa Indonesia:
 ```text
-Portfolio adalah aplikasi web Single Page Application (SPA) responsif yang dibangun untuk menyajikan rekam jejak teknis saya sebagai Backend & Full-Stack Engineer dengan 4+ tahun pengalaman kerja enterprise. Dibangun dengan fokus utama pada Type Safety ketat, performa render tinggi, dan aksesibilitas kontras WCAG AA/AAA.
+Portfolio adalah aplikasi web Single Page Application (SPA) responsif yang dibangun untuk menyajikan rekam jejak teknis saya sebagai Backend Developer dengan 4+ tahun pengalaman kerja enterprise. Dibangun dengan fokus utama pada Type Safety ketat, performa render tinggi, dan aksesibilitas kontras WCAG AA/AAA.
 
 Fitur & Arsitektur Utama:
 - Content-as-Code Architecture: Manajemen konten statis terpusat menggunakan modul TypeScript murni tanpa runtime API overhead, menjamin keandalan data dan kecepatan muat instan.
@@ -37,7 +37,7 @@ Stack Teknologi: React 19, Vite, TypeScript, Tailwind CSS v4, Framer Motion, Rad
 
 #### Versi Bahasa Inggris:
 ```text
-Personal portfolio Single Page Application (SPA) engineered to showcase my technical track record as a Backend & Full-Stack Engineer with 4+ years of enterprise experience. The system is architected around strict Type Safety, zero-reflow GPU performance, and high-contrast WCAG AA/AAA accessibility.
+Personal portfolio Single Page Application (SPA) engineered to showcase my technical track record as a Backend Developer with 4+ years of enterprise experience. The system is architected around strict Type Safety, zero-reflow GPU performance, and high-contrast WCAG AA/AAA accessibility.
 
 Key Implementations:
 - Content-as-Code Architecture: Centralized TypeScript static modules eliminating third-party CMS runtime dependencies and latency overhead.
@@ -69,7 +69,7 @@ Template postingan feed untuk membagikan rilis portofolio:
 ```text
 Senang dapat membagikan portofolio rekayasa web terbaru saya.
 
-Sebagai Backend & Full-Stack Engineer dengan 4+ tahun pengalaman dalam membangun sistem transaksi tinggi, RESTful API, dan arsitektur enterprise (NestJS, Laravel, PostgreSQL, Docker), portofolio ini saya bangun untuk mendemonstrasikan standar rekayasa perangkat lunak modern:
+Sebagai Backend Developer dengan 4+ tahun pengalaman dalam membangun sistem transaksi tinggi, RESTful API, dan arsitektur enterprise (NestJS, Laravel, PostgreSQL, Docker), portofolio ini saya bangun untuk mendemonstrasikan standar rekayasa perangkat lunak modern:
 
 - Content-as-Code: Seluruh konten dikelola langsung via modul TypeScript statis terpusat tanpa ketergantungan API pihak ketiga, menghasilkan latensi muat instan.
 - GPU-Accelerated Interactions: Galeri proyek horizontal dengan navigasi drag-to-scroll, indikator progres scaleX, dan accordion riwayat pengalaman kerja bebas layout reflow.
@@ -89,7 +89,7 @@ Repositori GitHub: [MASUKKAN_LINK_GITHUB]
 Gunakan formulir berikut saat menambahkan entri pekerjaan baru di bagian **Experience** pada profil LinkedIn Anda:
 
 ### 1. Form Fields
-- **Title**: `Backend / Full-Stack Developer`
+- **Title**: `Backend Developer`
 - **Employment Type**: `Full-time` (atau sesuaikan dengan kontrak kerja)
 - **Company Name**: `PT Semesta Mahadata Indonesia`
 - **Location**: `Jakarta, Indonesia` (atau sesuaikan lokasi)

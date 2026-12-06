@@ -2,6 +2,21 @@
 
 Semua perubahan pada proyek portfolio-app dicatat dalam berkas ini.
 
+## [2.5.0] - 2026-12-06
+
+### Diubah
+- Penyeragaman peran profil utama dan jabatan aktif PT Semesta Mahadata Indonesia menjadi `Backend Developer` pada `src/data/hero.data.ts` dan `src/data/experience.data.ts`.
+- Penghapusan teks peran hardcode pada `HeroContent` dan `HeroStatusCard` agar seluruh komponen Hero mengonsumsi sumber data terpusat dari `src/data/` melalui kontrak `HeroContentProps` yang diperluas.
+- Penyelarasan metadata SEO/Open Graph pada `index.html` dan teks subtitle pada `public/og-image.svg` menjadi `Backend Developer`.
+- Sinkronisasi ringkasan profil pada `docs/RESUME.md`, penerbitan ulang `public/documents/resume.pdf`, penyelarasan panduan `docs/linkedin-showcase.md`, dan pembaruan spesifikasi Hero pada `PRD.md`.
+- Pemutakhiran panduan workspace `.agents/AGENTS.md` dan `.agents/skills/react/SKILL.md` terhadap arsitektur Content-as-Code, kamus ikon statis tree-shakeable, dan kebersihan dependensi.
+
+### Diperbaiki
+- Penyelesaian seluruh 32 kerentanan dependensi hasil `npm audit` pada `package-lock.json` melalui resolusi versi non-breaking pada toolchain build dan linter (`vite`, `eslint`, `typescript-eslint`, `postcss`, `minimatch`, `cross-spawn`, serta dependensi transitif terkait).
+
+### Dihapus
+- Pelepasan paket CLI `shadcn` dari `dependencies` pada `package.json` beserta impor stylesheet tidak terpakai `@import 'shadcn/tailwind.css';` pada `src/styles/index.css`.
+
 ## [2.4.0] - 2026-10-29
 
 ### Diubah
