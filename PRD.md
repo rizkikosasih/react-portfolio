@@ -10,7 +10,7 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 
 - **Core Framework**: React 19, Vite, TypeScript
 - **Content Architecture**: Content-as-Code (`src/data/*.ts`)
-- **Styling & UI Primitives**: Tailwind CSS v4, Lucide React (pemetaan statis tree-shakeable)
+- **Styling & UI Primitives**: Tailwind CSS v4, `@fontsource-variable/geist`, Lucide React (pemetaan statis tree-shakeable), komponen atomik HTML semantik murni
 - **Motion & Interactions**: Framer Motion
 - **Theme Management**: next-themes (Light / Dark mode berbasis `prefers-color-scheme`)
 - **Asset Storage**: Direktori statis lokal `public/` (`public/images/`, `public/documents/`)
@@ -20,7 +20,7 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 ## 3. Spesifikasi Fungsional Antarmuka (The Scrolling Story)
 
 ### 3.1 Seksi Hero (`#about`)
-- Menampilkan tipografi nama personal ("Rizki Kosasih"), badge peran (`heroData.role`), ringkasan profil (`heroData.bio`), foto profil personal, serta kartu posisi aktif yang mengonsumsi data dari `experience.data.ts`.
+- Menampilkan tipografi nama personal ("Rizki Kosasih"), badge peran (`heroData.role`), ringkasan profil (`heroData.bio`), foto profil personal, kartu posisi aktif yang mengonsumsi data dari `experience.data.ts`, indikator status ketersediaan kerja pada navigasi dan bingkai foto, serta jalur statistik pengalaman (`HeroMetrics`: 4+ tahun pengalaman kerja, 4 institusi dan perusahaan, fokus Backend API & Data).
 - Aksi ganda (*dual action*): tombol pintas penelusuran proyek ("Lihat Proyek") dan tombol unduh resume resmi (*Unduh CV*) yang merujuk pada berkas PDF lokal `public/documents/resume.pdf`.
 
 ### 3.2 Seksi Proyek (`#projects`)
@@ -39,7 +39,7 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 - Format daftar formal terstruktur yang menyajikan riwayat institusi akademik, konsentrasi keilmuan, periode masa studi, dan catatan relevansi akademis terhadap karir rekayasa perangkat lunak.
 
 ### 3.6 Seksi Kontak (`#contact`)
-- Seksi penutup (*Call to Action / CTA*) yang menyediakan kanal komunikasi profesional langsung: Surel, LinkedIn, GitHub, dan WhatsApp.
+- Seksi penutup (*Call to Action / CTA*) yang menyediakan kanal komunikasi profesional langsung: Surel, LinkedIn, GitHub, dan WhatsApp, disertai tombol aksi penyalinan alamat surel langsung (`Salin Alamat Surel`).
 - Efek elevasi interaktif (*hover lift*) pada masing-masing kartu kanal sosial.
 
 ---
@@ -70,6 +70,7 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 - `order` (object): Urutan prioritas render pada resolusi desktop dan mobile.
 
 ### 4.4 Modul `experience.data.ts`
+- `_id` (string): Pengidentifikasi unik entri riwayat kerja.
 - `company` (string): Nama organisasi atau institusi kerja.
 - `role` (string): Jabatan atau peran teknis.
 - `date` (string): Periode kerja.
@@ -78,6 +79,7 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 - `order` (number): Urutan kronologis riwayat karir.
 
 ### 4.5 Modul `education.data.ts`
+- `_id` (string): Pengidentifikasi unik entri pendidikan.
 - `school` (string): Nama institusi pendidikan.
 - `major` (string): Program studi atau jurusan akademis.
 - `period` (string): Periode masa pendidikan.
@@ -94,7 +96,8 @@ Platform portofolio profesional berbasis web responsif untuk menampilkan rekam j
 
 ## 5. Batasan Non-Fungsional & Kualitas Sistem
 
-- **Aksesibilitas & Tipografi**: Skala tipografi modular berbasis Geist/Inter dengan rasio kontras warna memenuhi standar WCAG AA/AAA. Target sentuh pada perangkat seluler berukuran minimum 44x44 piksel.
+- **Aksesibilitas & Tipografi**: Skala tipografi modular berbasis `@fontsource-variable/geist` dengan token warna OKLCH berstandar rasio kontras tinggi WCAG AAA (*outdoor sunlight legibility*). Target sentuh pada perangkat seluler berukuran minimum 44x44 piksel.
 - **Kinerja Animasi**: Seluruh transisi Framer Motion dibatasi pada properti GPU-accelerated (`transform` dan `opacity`), dilengkapi `viewport={{ once: true }}` dan kepatuhan terhadap `prefers-reduced-motion`.
 - **Ketahanan Jaringan**: Mengonsumsi dataset statis lokal secara sinkron sehingga tidak bergantung pada konektivitas jaringan atau ketersediaan endpoint pihak ketiga.
+- **Kebersihan Dependensi & Publikasi**: Dependensi runtime dikelola lokal tanpa paket CLI generator pada `dependencies` produksi, melewati audit kerentanan nol temuan, dan dipublikasikan otomatis ke produksi melalui Vercel dari branch `main`.
 
