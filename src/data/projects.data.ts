@@ -17,7 +17,7 @@ export const projectsData: ProjectData[] = [
     image: '/og-image.svg',
     primaryStack: 'REACT + TYPESCRIPT',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vite'],
-    github: 'https://github.com/rizkikosasih/portfolio',
+    github: 'https://github.com/rizkikosasih/react-portfolio',
     order: 1,
   },
   {
@@ -27,7 +27,7 @@ export const projectsData: ProjectData[] = [
     image: '/images/projects/task-management.png',
     primaryStack: 'Laravel',
     tags: ['Laravel', 'MySQL', 'Sanctum', 'Spatie Roles', 'Github Actions'],
-    github: 'https://github.com/rizkikosasih/laravel-task-api',
+    github: 'https://github.com/rizkikosasih/laravel-task-management',
     order: 2,
   },
   {
@@ -46,7 +46,7 @@ export const projectsData: ProjectData[] = [
       'TMDB API',
       'Zod',
     ],
-    github: 'https://github.com/rizkikosasih/movie-app',
+    github: 'https://github.com/rizkikosasih/react-movie-app',
     demo: 'https://cinematic-gallery.vercel.app/',
     order: 3,
   },
@@ -57,7 +57,7 @@ export const projectsData: ProjectData[] = [
     image: '/images/projects/crm-whatsapp.png',
     primaryStack: 'LARAVEL + LIVEWIRE',
     tags: ['Laravel', 'Livewire', 'MySQL', 'AdminLTE', 'Bootstrap', 'Jquery'],
-    github: 'https://github.com/rizkikosasih/crm-web-whatsapp',
+    github: 'https://github.com/rizkikosasih/laravel-crm-whatsapp',
     order: 4,
   },
 ]
