@@ -1,35 +1,35 @@
-# Rizki Kosasih - Personal Portfolio
+# Rizki Kosasih - Portofolio Pribadi
 
-Personal portfolio web application designed to showcase backend engineering projects, system architecture track records, and professional software engineering experience. Built with a focus on strict TypeScript typing, minimal bundle size, and high-performance client rendering.
+Aplikasi web portofolio pribadi untuk menampilkan proyek rekayasa backend, rekam jejak arsitektur sistem, dan pengalaman pengembangan perangkat lunak. Aplikasi ini ditulis dengan TypeScript mode ketat, ukuran bundel ringkas, serta rendering sisi klien yang cepat.
 
-Live Demo: [https://portfolio-rizki-kosasih.vercel.app](https://portfolio-rizki-kosasih.vercel.app)
+Demo Langsung: [https://portfolio-rizki-kosasih.vercel.app](https://portfolio-rizki-kosasih.vercel.app)
 
 ---
 
-## Tech Stack
+## Tumpukan Teknologi
 
-- **Core Runtime**: React 19, Vite, TypeScript
+- **Runtime Inti**: React 19, Vite, TypeScript
 - **Styling**: Tailwind CSS v4, Lucide React
-- **Animations**: Framer Motion
-- **Theme Management**: next-themes
-- **Data Architecture**: Content-as-Code (`src/data/*.ts`)
+- **Animasi**: Framer Motion
+- **Pengelolaan Tema**: next-themes
+- **Arsitektur Data**: Content-as-Code (`src/data/*.ts`)
 
 ---
 
-## Technical Highlights
+## Sorotan Teknis
 
-- **Content-as-Code Architecture**: All profile data, projects, work experience, and skillset entries are managed as statically typed TypeScript modules in `src/data/`, eliminating third-party CMS runtime dependencies and latency.
-- **Tree-Shakeable Asset Delivery**: Static icon mapping ensures only actively referenced icons are compiled into production output, keeping the client bundle lightweight (~398 kB JS, 126 kB gzip).
-- **GPU-Accelerated Micro-Interactions**: Transitions and layout motions leverage GPU compositing (`transform`, `opacity`, and CSS Grid row expansions) to avoid browser layout reflow.
-- **Single-Page Navigation**: Smooth in-page anchor navigation without client-side routing overhead.
-- **Strict Type Safety**: Comprehensive TypeScript interfaces across all components, props, and data models without any `any` casting.
+- **Arsitektur Content-as-Code**: Seluruh data profil, proyek, riwayat pekerjaan, pendidikan, keahlian, dan kontak dikelola sebagai modul TypeScript statis di `src/data/`, sehingga aplikasi berjalan tanpa latensi maupun ketergantungan API CMS eksternal saat runtime.
+- **Pengiriman Aset dengan Tree-Shaking**: Pemetaan kamus ikon statis memastikan hanya ikon yang dirujuk aktif yang masuk ke hasil kompilasi produksi (`397.90 kB JS, 126.08 kB gzip`).
+- **Mikro-Interaksi Berakselerasi GPU**: Transisi komponen membatasi animasi pada properti komposit GPU (`transform`, `opacity`) dan ekspansi baris CSS Grid agar tidak memicu kalkulasi ulang tata letak peramban.
+- **Navigasi Satu Halaman**: Perpindahan antar seksi berjalan melalui tautan anchor dalam halaman tanpa beban pustaka perutean klien tambahan.
+- **Pengetikan TypeScript Ketat**: Kontrak data dan properti komponen didefinisikan melalui antarmuka eksplisit tanpa tipe `any`.
 
 ---
 
-## Project Structure
+## Struktur Proyek
 
 ```text
-portfolio-app/
+react-portfolio/
 ├── public/
 │   ├── documents/
 │   │   └── resume.pdf
@@ -51,42 +51,38 @@ portfolio-app/
 │   │   └── index.css
 │   ├── utils/
 │   └── main.tsx
-├── docs/
-│   ├── DECISION_LOG.md
-│   ├── PRD.md
-│   └── RESUME.md
 └── package.json
 ```
 
 ---
 
-## Getting Started
+## Menjalankan Secara Lokal
 
-1. Install dependencies:
+1. Pasang seluruh dependensi proyek:
 
 ```bash
 npm install
 ```
 
-2. Start the local development server:
+2. Jalankan server pengembangan lokal:
 
 ```bash
 npm run dev
 ```
 
-3. Run static code analysis:
+3. Jalankan analisis statis kode:
 
 ```bash
 npm run lint
 ```
 
-4. Build for production:
+4. Bangun bundel produksi:
 
 ```bash
 npm run build
 ```
 
-5. Preview the production build locally:
+5. Pratinjau hasil build produksi secara lokal:
 
 ```bash
 npm run preview
