@@ -1,5 +1,9 @@
 # Log Pengembangan (2026-12)
 
+## 2026-12-10
+
+- Menambahkan entri proyek `User Management System` beserta aset gambar lokal `public/images/projects/user-management.svg` ke `src/data/projects.data.ts` pada posisi ke-5 yang merujuk ke repositori publik `https://github.com/rizkikosasih/workspace-user-management`.
+
 ## 2026-12-08
 
 - Menyelaraskan empat rujukan URL repositori GitHub pada `src/data/projects.data.ts` menuju nama kanonis (`react-portfolio`, `laravel-task-management`, `react-movie-app`, dan `laravel-crm-whatsapp`).

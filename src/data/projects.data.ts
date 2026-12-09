@@ -60,4 +60,22 @@ export const projectsData: ProjectData[] = [
     github: 'https://github.com/rizkikosasih/laravel-crm-whatsapp',
     order: 4,
   },
+  {
+    title: 'User Management System',
+    description:
+      'Aplikasi fullstack manajemen pengguna berbasis multi-repo dengan autentikasi JWT, rotasi refresh token Redis, otorisasi RBAC/FGAC, audit trail atomik, dan ekspor CSV streaming. Dirancang menggunakan Express, TypeScript, Prisma, MySQL 8, React 19, dan orkestrasi Docker Compose.',
+    image: '/images/projects/user-management.svg',
+    primaryStack: 'EXPRESS + REACT TS',
+    tags: [
+      'Express',
+      'TypeScript',
+      'Prisma',
+      'MySQL',
+      'Redis',
+      'React',
+      'Docker',
+    ],
+    github: 'https://github.com/rizkikosasih/workspace-user-management',
+    order: 5,
+  },
 ]
