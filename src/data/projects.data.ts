@@ -21,13 +21,21 @@ export const projectsData: ProjectData[] = [
     order: 1,
   },
   {
-    title: 'Task Management API',
+    title: 'Task Management System',
     description:
-      'RESTful API untuk manajemen tugas tim dengan autentikasi Laravel Sanctum, otorisasi berbasis peran (RBAC), pelacakan waktu, dan pengujian otomatis via GitHub Actions.',
-    image: '/images/projects/task-management.png',
-    primaryStack: 'Laravel',
-    tags: ['Laravel', 'MySQL', 'Sanctum', 'Spatie Roles', 'Github Actions'],
-    github: 'https://github.com/rizkikosasih/laravel-task-management',
+      'Aplikasi fullstack manajemen tugas multi-repo dengan Sanctum dan OAuth2, otorisasi RBAC/ABAC, papan Kanban interaktif, idempotensi, notifikasi in-app dan email, manajemen pengguna admin, serta profil mandiri di API /api/v1 OpenAPI 3.1. Dibangun dengan Laravel 12, React 19, TypeScript, MySQL 8, dan TanStack Query.',
+    image: '/images/projects/task-management.svg',
+    primaryStack: 'LARAVEL + REACT TS',
+    tags: [
+      'Laravel',
+      'React',
+      'TypeScript',
+      'MySQL',
+      'Sanctum',
+      'TanStack Query',
+      'GitHub Actions',
+    ],
+    github: 'https://github.com/rizkikosasih/workspace-task-management',
     order: 2,
   },
   {
