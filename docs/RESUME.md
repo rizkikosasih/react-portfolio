@@ -67,6 +67,17 @@ IPK: 3.26 / 4.00
 
 ---
 
+## Proyek Pilihan
+
+### Task Management System
+**Repositori:** [https://github.com/rizkikosasih/workspace-task-management](https://github.com/rizkikosasih/workspace-task-management)
+- Merancang aplikasi manajemen tugas fullstack berbasis multi-repo (Laravel 12 API /api/v1 dan React 19 TypeScript SPA) dengan autentikasi Sanctum serta OAuth2 (Google, GitHub), kontrol akses RBAC/ABAC, papan Kanban interaktif, dan dokumentasi OpenAPI 3.1.
+- Menerapkan idempotensi transaksi (X-Idempotency-Key), pessimistic locking, antrean notifikasi asinkron (email dan in-app dengan dukungan Redis), manajemen pengguna admin, profil mandiri, serta pengujian otomatis GitHub Actions.
+
+*Tech Stack:* Laravel 12, React 19, TypeScript, MySQL 8, Redis, Sanctum, OAuth2, TanStack Query, Tailwind CSS v4, OpenAPI 3.1
+
+---
+
 ## Sertifikasi & Pelatihan
 
 - **Sertifikasi Junior Web Programmer – BNSP (2021)**: Pengujian kompetensi teknis HTML, CSS, JavaScript, PHP, dan framework CodeIgniter.
@@ -78,6 +89,6 @@ IPK: 3.26 / 4.00
 
 - **Bahasa Pemrograman**: PHP, JavaScript, TypeScript, SQL
 - **Framework & Runtime**: Laravel, NestJS, Node.js, Express.js, Yii2, React JS, CodeIgniter
-- **Basis Data**: PostgreSQL, MySQL, Oracle Database
+- **Basis Data**: PostgreSQL, MySQL, Oracle Database, Redis
 - **Alat & Infrastruktur**: Docker, Git, GitHub, Postman, JSReport, Jenkins, Jira
 - **Arsitektur & Konsep**: RESTful API Design, Relational Database Modeling, Unit Testing

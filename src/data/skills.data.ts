@@ -137,4 +137,10 @@ export const skillsData: SkillData[] = [
     icon: 'code-2',
     order: { desktop: 21, mobile: 21 },
   },
+  {
+    title: 'Redis',
+    type: 'Database',
+    icon: 'database',
+    order: { desktop: 22, mobile: 22 },
+  },
 ]

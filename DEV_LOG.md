@@ -3,6 +3,7 @@
 ## 2026-12-10
 
 - Menambahkan entri proyek `User Management System` beserta aset gambar lokal `public/images/projects/user-management.svg` ke `src/data/projects.data.ts` pada posisi ke-5 yang merujuk ke repositori publik `https://github.com/rizkikosasih/workspace-user-management`.
+- Menyelaraskan entri proyek `Task Management System` pada `src/data/projects.data.ts` ke repositori publik `https://github.com/rizkikosasih/workspace-task-management`, mengganti `public/images/projects/task-management.png` dengan `public/images/projects/task-management.svg`, menambahkan skill `Redis` pada `src/data/skills.data.ts`, serta menyinkronkan `docs/RESUME.md`, `public/documents/resume.pdf`, dan `docs/linkedin-showcase.md`.
 
 ## 2026-12-08
 
